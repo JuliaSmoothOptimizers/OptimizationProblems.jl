@@ -16,7 +16,7 @@ function torsion(args...; n::Int = default_nvar, kwargs...)
 
   model = Model()
   # v defines the finite element approximation.
-  @variable(model, v[i = 0:(nx + 1), j = 0:(ny + 1)], start=D[i + 1, j + 1])
+  @variable(model, v[i = 0:(nx + 1), j = 0:(ny + 1)], start = D[i + 1, j + 1])
 
   @expression(model, linLower, sum(v[i + 1, j] + v[i, j] + v[i, j + 1] for i = 0:nx, j = 0:ny))
   @expression(

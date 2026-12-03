@@ -20,9 +20,9 @@ function steering(; n::Int = default_nvar, kwargs...)
 
   model = Model()
 
-  @variable(model, u_min <= u[i = 1:(n + 1)] <= u_max, start=0.0)   # control
-  @variable(model, x[i = 1:(n + 1), j = 1:4], start=gen_x0(i, j))     # state
-  @variable(model, tf, start=1.0)                              # final time
+  @variable(model, u_min <= u[i = 1:(n + 1)] <= u_max, start = 0.0)   # control
+  @variable(model, x[i = 1:(n + 1), j = 1:4], start = gen_x0(i, j))     # state
+  @variable(model, tf, start = 1.0)                              # final time
 
   @expression(model, h, tf / n) # step size
   @objective(model, Min, tf)

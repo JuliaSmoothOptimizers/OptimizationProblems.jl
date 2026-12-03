@@ -74,11 +74,11 @@ function methanol(args...; n::Int = default_nvar, kwargs...)
 
   model = Model()
 
-  @variable(model, theta[1:np] >= 0.0, start=1.0) # ODE parameters
-  @variable(model, v[i = 1:n, s = 1:ne], start=v0[i, s])
-  @variable(model, w[i = 1:n, j = 1:nc, s = 1:ne], start=0.0)
-  @variable(model, uc[i = 1:n, j = 1:nc, s = 1:ne], start=v0[i, s])
-  @variable(model, Duc[i = 1:n, j = 1:nc, s = 1:ne], start=0.0)
+  @variable(model, theta[1:np] >= 0.0, start = 1.0) # ODE parameters
+  @variable(model, v[i = 1:n, s = 1:ne], start = v0[i, s])
+  @variable(model, w[i = 1:n, j = 1:nc, s = 1:ne], start = 0.0)
+  @variable(model, uc[i = 1:n, j = 1:nc, s = 1:ne], start = v0[i, s])
+  @variable(model, Duc[i = 1:n, j = 1:nc, s = 1:ne], start = 0.0)
 
   # error
   @expression(
