@@ -84,13 +84,13 @@ function gasoil(; n::Int = default_nvar, kwargs...)
   model = Model()
 
   # ODE parameters
-  @variable(model, theta[1:np] >= 0.0, start=0.0)
+  @variable(model, theta[1:np] >= 0.0, start = 0.0)
   # The collocation approximation u is defined by the parameters v and w.
   # uc and Duc are, respectively, u and u' evaluated at the collocation points.
-  @variable(model, v[i = 1:n, s = 1:ne], start=v0[i, s])
-  @variable(model, w[1:n, 1:nc, 1:ne], start=0.0)
-  @variable(model, uc[i = 1:n, j = 1:nc, s = 1:ne], start=v0[i, s])
-  @variable(model, Duc[i = 1:n, j = 1:nc, s = 1:ne], start=0.0)
+  @variable(model, v[i = 1:n, s = 1:ne], start = v0[i, s])
+  @variable(model, w[1:n, 1:nc, 1:ne], start = 0.0)
+  @variable(model, uc[i = 1:n, j = 1:nc, s = 1:ne], start = v0[i, s])
+  @variable(model, Duc[i = 1:n, j = 1:nc, s = 1:ne], start = 0.0)
 
   @expression(
     model,

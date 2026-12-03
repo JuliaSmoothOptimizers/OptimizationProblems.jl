@@ -15,12 +15,12 @@ function catmix(args...; n::Int = default_nvar, kwargs...)
 
   model = Model()
 
-  @variable(model, 0.0 <= u[i = 1:n, j = 1:nc] <= 1.0, start=0.0)
-  @variable(model, v[i = 1:n, s = 1:ne], start=mod(s, ne))
-  @variable(model, w[i = 1:n, j = 1:nc, s = 1:ne], start=0.0)
-  @variable(model, pp[i = 1:n, j = 1:nc, s = 1:ne], start=mod(s, ne))
-  @variable(model, Dpp[i = 1:n, j = 1:nc, s = 1:ne], start=0.0)
-  @variable(model, ppf[s = 1:ne], start=mod(s, ne))
+  @variable(model, 0.0 <= u[i = 1:n, j = 1:nc] <= 1.0, start = 0.0)
+  @variable(model, v[i = 1:n, s = 1:ne], start = mod(s, ne))
+  @variable(model, w[i = 1:n, j = 1:nc, s = 1:ne], start = 0.0)
+  @variable(model, pp[i = 1:n, j = 1:nc, s = 1:ne], start = mod(s, ne))
+  @variable(model, Dpp[i = 1:n, j = 1:nc, s = 1:ne], start = 0.0)
+  @variable(model, ppf[s = 1:ne], start = mod(s, ne))
 
   @objective(
     model,
