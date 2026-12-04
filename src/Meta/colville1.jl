@@ -44,15 +44,6 @@ SIF input: Nick Gould, August 1991.
   number      = {ANL-AMD-TM-320},
   year        = {1978}
 }
-@book{HockSchittkowski1981,
-  author    = {Hock, W. and Schittkowski, K.},
-  title     = {Test Examples for Nonlinear Programming Codes},
-  series    = {Lecture Notes in Economics and Mathematical Systems},
-  volume    = {187},
-  publisher = {Springer-Verlag},
-  address   = {Heidelberg},
-  year      = {1981}
-}
 """,
   :lib => "CUTEst:COLVILLE1",
 )
