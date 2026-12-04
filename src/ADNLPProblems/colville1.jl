@@ -35,5 +35,15 @@ function colville1(; n::Int = default_nvar, type::Type{T} = Float64, kwargs...) 
   uvar = T(Inf) * ones(T, 5)
   lcon = T[-40, -2, -0.25, -4, -4, -1, -40, -60, 5, 1]
   ucon = T(Inf) * ones(T, 10)
-  return ADNLPModels.ADNLPModel(f, x0, lvar, uvar, sparse(a), lcon, ucon, name = "colville1"; kwargs...)
+  return ADNLPModels.ADNLPModel(
+    f,
+    x0,
+    lvar,
+    uvar,
+    sparse(a),
+    lcon,
+    ucon,
+    name = "colville1";
+    kwargs...,
+  )
 end
