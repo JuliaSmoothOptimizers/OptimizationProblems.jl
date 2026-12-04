@@ -12,8 +12,8 @@ hs71_meta = Dict(
   :objtype => :other,
   :contype => :general,
   :best_known_lower_bound => -Inf,
-  :best_known_upper_bound => Inf,
-  :is_feasible => missing,
+  :best_known_upper_bound => 17.0140172895,
+  :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
@@ -48,6 +48,10 @@ A. Montoison, Montreal, 05/2018.
 }  
   """,
   :lib => "CUTEst:HS71, HS:71",
+  # Solution, and objective value in :best_known_upper_bound, to the 12 digits given in subroutine
+  # TP71 of K. Schittkowski's Fortran implementation, PROB.FOR in
+  # https://klaus-schittkowski.de/test_probs_src.zip
+  :solution => [1, 4.74299937545, 3.82115032617, 1.37940824585],
 )
 get_hs71_nvar(; n::Int = default_nvar, kwargs...) = 4
 get_hs71_ncon(; n::Int = default_nvar, kwargs...) = 2

@@ -101,3 +101,12 @@ end
   end
   @test isempty(invalid)
 end
+
+@testset "Meta fields: no unknown keys" begin
+  for name in OptimizationProblems.meta[!, :name]
+    problem_meta = getfield(OptimizationProblems, Symbol(name, :_meta))
+    unknown = setdiff(keys(problem_meta), OptimizationProblems.cols_names)
+    isempty(unknown) || @error "Problem $name has unknown meta keys $unknown"
+    @test isempty(unknown)
+  end
+end
