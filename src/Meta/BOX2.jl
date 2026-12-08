@@ -16,6 +16,7 @@ BOX2_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/BOX2.SIF",
   :notes => raw"""
 Box problem in 2 variables, obtained by fixing X3 = 1 in BOX2.
@@ -43,9 +44,9 @@ SIF input: Ph. Toint, Dec 1989.
   """,
   :lib => "CUTEst:BOX2",
 )
-get_BOX2_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_BOX2_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_BOX2_nlin(; n::Integer = default_nvar, kwargs...) = 1
-get_BOX2_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_BOX2_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_BOX2_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_BOX2_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_BOX2_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_BOX2_nlin(; n::Int = default_nvar, kwargs...) = 1
+get_BOX2_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_BOX2_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_BOX2_nineq(; n::Int = default_nvar, kwargs...) = 0

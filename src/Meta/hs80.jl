@@ -16,6 +16,7 @@ hs80_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS80.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 80.
@@ -48,9 +49,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS80, HS:80",
 )
-get_hs80_nvar(; n::Integer = default_nvar, kwargs...) = 5
-get_hs80_ncon(; n::Integer = default_nvar, kwargs...) = 3
-get_hs80_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs80_nnln(; n::Integer = default_nvar, kwargs...) = 3
-get_hs80_nequ(; n::Integer = default_nvar, kwargs...) = 3
-get_hs80_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs80_nvar(; n::Int = default_nvar, kwargs...) = 5
+get_hs80_ncon(; n::Int = default_nvar, kwargs...) = 3
+get_hs80_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs80_nnln(; n::Int = default_nvar, kwargs...) = 3
+get_hs80_nequ(; n::Int = default_nvar, kwargs...) = 3
+get_hs80_nineq(; n::Int = default_nvar, kwargs...) = 0

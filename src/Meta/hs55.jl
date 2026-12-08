@@ -16,6 +16,7 @@ hs55_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS55.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 54.
@@ -48,9 +49,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS55, HS:55",
 )
-get_hs55_nvar(; n::Integer = default_nvar, kwargs...) = 6
-get_hs55_ncon(; n::Integer = default_nvar, kwargs...) = 6
-get_hs55_nlin(; n::Integer = default_nvar, kwargs...) = 6
-get_hs55_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_hs55_nequ(; n::Integer = default_nvar, kwargs...) = 6
-get_hs55_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs55_nvar(; n::Int = default_nvar, kwargs...) = 6
+get_hs55_ncon(; n::Int = default_nvar, kwargs...) = 6
+get_hs55_nlin(; n::Int = default_nvar, kwargs...) = 6
+get_hs55_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_hs55_nequ(; n::Int = default_nvar, kwargs...) = 6
+get_hs55_nineq(; n::Int = default_nvar, kwargs...) = 0

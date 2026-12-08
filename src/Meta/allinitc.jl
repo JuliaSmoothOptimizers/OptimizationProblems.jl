@@ -16,6 +16,7 @@ allinitc_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/ALLINITC.SIF",
   :notes => raw"""
 A problem with "all in it". Intended to verify that changes
@@ -42,9 +43,9 @@ SIF input: Nick Gould, June 1990.
 """,
   :lib => "CUTEst:ALLINITC",
 )
-get_allinitc_nvar(; n::Integer = default_nvar, kwargs...) = 4
-get_allinitc_ncon(; n::Integer = default_nvar, kwargs...) = 4
-get_allinitc_nlin(; n::Integer = default_nvar, kwargs...) = 3
-get_allinitc_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_allinitc_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_allinitc_nineq(; n::Integer = default_nvar, kwargs...) = 3
+get_allinitc_nvar(; n::Int = default_nvar, kwargs...) = 4
+get_allinitc_ncon(; n::Int = default_nvar, kwargs...) = 4
+get_allinitc_nlin(; n::Int = default_nvar, kwargs...) = 3
+get_allinitc_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_allinitc_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_allinitc_nineq(; n::Int = default_nvar, kwargs...) = 3

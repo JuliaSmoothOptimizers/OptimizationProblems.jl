@@ -16,6 +16,7 @@ hs254_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1007/978-3-642-61582-5",
   :notes => raw"""
 Hock and Schittkowski problem number 254.
@@ -40,9 +41,9 @@ Problem 254 in
   """,
   :lib => "HS2:254",
 )
-get_hs254_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs254_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs254_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs254_nnln(; n::Integer = default_nvar, kwargs...) = 2
-get_hs254_nequ(; n::Integer = default_nvar, kwargs...) = 2
-get_hs254_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs254_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs254_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs254_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs254_nnln(; n::Int = default_nvar, kwargs...) = 2
+get_hs254_nequ(; n::Int = default_nvar, kwargs...) = 2
+get_hs254_nineq(; n::Int = default_nvar, kwargs...) = 0

@@ -16,6 +16,7 @@ dixmaanj_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://bitbucket.org/optrove/sif/src/master/DIXMAANJ.SIF",
   :notes => raw"""
 The Dixon-Maany test problem (version I by default)
@@ -51,9 +52,9 @@ SIF input: Ph. Toint, Dec 1989.
   """,
   :lib => "CUTEst:DIXMAANJ,Luksan:16",
 )
-get_dixmaanj_nvar(; n::Integer = default_nvar, kwargs...) = 3 * max(1, div(n, 3))
-get_dixmaanj_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_dixmaanj_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_dixmaanj_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_dixmaanj_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_dixmaanj_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_dixmaanj_nvar(; n::Int = default_nvar, kwargs...) = 3 * max(1, div(n, 3))
+get_dixmaanj_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_dixmaanj_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_dixmaanj_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_dixmaanj_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_dixmaanj_nineq(; n::Int = default_nvar, kwargs...) = 0

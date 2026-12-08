@@ -16,6 +16,7 @@ aircrfta_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://www.osti.gov/biblio/6449249, https://bitbucket.org/optrove/sif/src/master/AIRCRFTA.SIF",
   :notes => raw"""
 The aircraft stability problem by Rheinboldt, as a function
@@ -45,9 +46,9 @@ SIF input: Ph. Toint, Dec 1989.
 """,
   :lib => "CUTEst:AIRCRFTA",
 )
-get_aircrfta_nvar(; n::Integer = default_nvar, kwargs...) = 8
-get_aircrfta_ncon(; n::Integer = default_nvar, kwargs...) = 5
-get_aircrfta_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_aircrfta_nnln(; n::Integer = default_nvar, kwargs...) = 5
-get_aircrfta_nequ(; n::Integer = default_nvar, kwargs...) = 5
-get_aircrfta_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_aircrfta_nvar(; n::Int = default_nvar, kwargs...) = 8
+get_aircrfta_ncon(; n::Int = default_nvar, kwargs...) = 5
+get_aircrfta_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_aircrfta_nnln(; n::Int = default_nvar, kwargs...) = 5
+get_aircrfta_nequ(; n::Int = default_nvar, kwargs...) = 5
+get_aircrfta_nineq(; n::Int = default_nvar, kwargs...) = 0

@@ -16,6 +16,7 @@ hs119_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS119.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 119.
@@ -52,9 +53,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS119, HS:119",
 )
-get_hs119_nvar(; n::Integer = default_nvar, kwargs...) = 16
-get_hs119_ncon(; n::Integer = default_nvar, kwargs...) = 8
-get_hs119_nlin(; n::Integer = default_nvar, kwargs...) = 8
-get_hs119_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_hs119_nequ(; n::Integer = default_nvar, kwargs...) = 8
-get_hs119_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs119_nvar(; n::Int = default_nvar, kwargs...) = 16
+get_hs119_ncon(; n::Int = default_nvar, kwargs...) = 8
+get_hs119_nlin(; n::Int = default_nvar, kwargs...) = 8
+get_hs119_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_hs119_nequ(; n::Int = default_nvar, kwargs...) = 8
+get_hs119_nineq(; n::Int = default_nvar, kwargs...) = 0

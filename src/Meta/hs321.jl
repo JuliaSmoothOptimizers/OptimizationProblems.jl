@@ -16,6 +16,7 @@ hs321_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :academic,
+  :implementation => :both,
   :url => "https://doi.org/10.1007/978-3-642-61582-5",
   :notes => raw"""
 Schittkowski problem number 321.
@@ -44,9 +45,9 @@ M. Gollier, Montréal, 05/2023
   """,
   :lib => "HS2:321",
 )
-get_hs321_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_hs321_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_hs321_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs321_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs321_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_hs321_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs321_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_hs321_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_hs321_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs321_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs321_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_hs321_nineq(; n::Int = default_nvar, kwargs...) = 0

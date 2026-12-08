@@ -16,6 +16,7 @@ hs93_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS93.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 93.
@@ -50,9 +51,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS93, HS:93",
 )
-get_hs93_nvar(; n::Integer = default_nvar, kwargs...) = 6
-get_hs93_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs93_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs93_nnln(; n::Integer = default_nvar, kwargs...) = 2
-get_hs93_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs93_nineq(; n::Integer = default_nvar, kwargs...) = 2
+get_hs93_nvar(; n::Int = default_nvar, kwargs...) = 6
+get_hs93_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs93_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs93_nnln(; n::Int = default_nvar, kwargs...) = 2
+get_hs93_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs93_nineq(; n::Int = default_nvar, kwargs...) = 2

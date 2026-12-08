@@ -16,6 +16,7 @@ powellbs_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/POWELLBS.SIF",
   :notes => raw"""
 Powell badly scaled problem.
@@ -48,9 +49,9 @@ SIF input: Ph. Toint, Dec 1989.
   """,
   :lib => "CUTEst:POWELLBS",
 )
-get_powellbs_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_powellbs_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_powellbs_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_powellbs_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_powellbs_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_powellbs_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_powellbs_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_powellbs_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_powellbs_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_powellbs_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_powellbs_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_powellbs_nineq(; n::Int = default_nvar, kwargs...) = 0

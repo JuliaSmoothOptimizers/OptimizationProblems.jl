@@ -16,6 +16,7 @@ watson_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/WATSON.SIF",
   :notes => raw"""
 Watson problem in variable dimension ( 2 <= n <= 31 ).
@@ -46,10 +47,10 @@ SIF input: Ph. Toint, Dec 1989.
   """,
   :lib => "CUTEst:WATSON",
 )
-get_watson_nvar(; n::Integer = default_nvar, kwargs...) = min(max(n, 2), 31)
-get_watson_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_watson_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_watson_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_watson_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_watson_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_watson_nls_nequ(; n::Integer = default_nvar, kwargs...) = 31
+get_watson_nvar(; n::Int = default_nvar, kwargs...) = min(max(n, 2), 31)
+get_watson_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_watson_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_watson_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_watson_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_watson_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_watson_nls_nequ(; n::Int = default_nvar, kwargs...) = 31

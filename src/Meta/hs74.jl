@@ -16,6 +16,7 @@ hs74_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS74.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 74.
@@ -48,9 +49,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS74, HS:74",
 )
-get_hs74_nvar(; n::Integer = default_nvar, kwargs...) = 4
-get_hs74_ncon(; n::Integer = default_nvar, kwargs...) = 4
-get_hs74_nlin(; n::Integer = default_nvar, kwargs...) = 1
-get_hs74_nnln(; n::Integer = default_nvar, kwargs...) = 3
-get_hs74_nequ(; n::Integer = default_nvar, kwargs...) = 3
-get_hs74_nineq(; n::Integer = default_nvar, kwargs...) = 1
+get_hs74_nvar(; n::Int = default_nvar, kwargs...) = 4
+get_hs74_ncon(; n::Int = default_nvar, kwargs...) = 4
+get_hs74_nlin(; n::Int = default_nvar, kwargs...) = 1
+get_hs74_nnln(; n::Int = default_nvar, kwargs...) = 3
+get_hs74_nequ(; n::Int = default_nvar, kwargs...) = 3
+get_hs74_nineq(; n::Int = default_nvar, kwargs...) = 1

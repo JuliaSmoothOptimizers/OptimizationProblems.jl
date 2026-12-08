@@ -16,6 +16,7 @@ hs33_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS33.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 33.
@@ -48,9 +49,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS33, HS:33",
 )
-get_hs33_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs33_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs33_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs33_nnln(; n::Integer = default_nvar, kwargs...) = 2
-get_hs33_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs33_nineq(; n::Integer = default_nvar, kwargs...) = 2
+get_hs33_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs33_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs33_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs33_nnln(; n::Int = default_nvar, kwargs...) = 2
+get_hs33_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs33_nineq(; n::Int = default_nvar, kwargs...) = 2

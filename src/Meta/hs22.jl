@@ -16,6 +16,7 @@ hs22_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS22.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 22.
@@ -46,10 +47,10 @@ classification QQR2-AN-2-2
   """,
   :lib => "CUTEst:HS22, HS:22",
 )
-get_hs22_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_hs22_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs22_nlin(; n::Integer = default_nvar, kwargs...) = 1
-get_hs22_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs22_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs22_nineq(; n::Integer = default_nvar, kwargs...) = 2
-get_hs22_nls_nequ(; n::Integer = default_nvar, kwargs...) = 2
+get_hs22_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_hs22_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs22_nlin(; n::Int = default_nvar, kwargs...) = 1
+get_hs22_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs22_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs22_nineq(; n::Int = default_nvar, kwargs...) = 2
+get_hs22_nls_nequ(; n::Int = default_nvar, kwargs...) = 2

@@ -16,6 +16,7 @@ hs99_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS99.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 99.
@@ -46,9 +47,9 @@ classification PPR-AN-6-4
   """,
   :lib => "CUTEst:HS99, HS:99",
 )
-get_hs99_nvar(; n::Integer = default_nvar, kwargs...) = 7
-get_hs99_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs99_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs99_nnln(; n::Integer = default_nvar, kwargs...) = 2
-get_hs99_nequ(; n::Integer = default_nvar, kwargs...) = 2
-get_hs99_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs99_nvar(; n::Int = default_nvar, kwargs...) = 7
+get_hs99_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs99_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs99_nnln(; n::Int = default_nvar, kwargs...) = 2
+get_hs99_nequ(; n::Int = default_nvar, kwargs...) = 2
+get_hs99_nineq(; n::Int = default_nvar, kwargs...) = 0

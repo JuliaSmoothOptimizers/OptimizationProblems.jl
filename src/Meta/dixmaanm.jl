@@ -16,6 +16,7 @@ dixmaanm_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf",
   :notes => raw"""
 The Dixon-Maany test problem (version M by default)
@@ -48,9 +49,9 @@ Academy of Science of the Czech Republic
   """,
   :lib => "Luksan:19",
 )
-get_dixmaanm_nvar(; n::Integer = default_nvar, kwargs...) = 3 * max(1, div(n, 3))
-get_dixmaanm_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_dixmaanm_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_dixmaanm_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_dixmaanm_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_dixmaanm_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_dixmaanm_nvar(; n::Int = default_nvar, kwargs...) = 3 * max(1, div(n, 3))
+get_dixmaanm_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_dixmaanm_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_dixmaanm_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_dixmaanm_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_dixmaanm_nineq(; n::Int = default_nvar, kwargs...) = 0

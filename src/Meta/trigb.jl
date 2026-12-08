@@ -16,6 +16,7 @@ trigb_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://www.researchgate.net/publication/325314400_Sparse_Test_Problems_for_Unconstrained_Optimization",
   :notes => raw"""
 Banded trigonometric problem
@@ -42,9 +43,9 @@ Problem 16 in
   :lib => "LuksanSparse:16",
 )
 
-get_trigb_nvar(; n::Integer = default_nvar, kwargs...) = n
-get_trigb_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_trigb_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_trigb_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_trigb_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_trigb_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_trigb_nvar(; n::Int = default_nvar, kwargs...) = n
+get_trigb_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_trigb_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_trigb_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_trigb_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_trigb_nineq(; n::Int = default_nvar, kwargs...) = 0

@@ -16,6 +16,7 @@ booth_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/BOOTH.SIF",
   :notes => raw"""
 SIF input: Ph. Toint, Dec 1989.
@@ -45,9 +46,9 @@ SIF input: Ph. Toint, Dec 1989.
   """,
   :lib => "CUTEst:BOOTH",
 )
-get_booth_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_booth_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_booth_nlin(; n::Integer = default_nvar, kwargs...) = 2
-get_booth_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_booth_nequ(; n::Integer = default_nvar, kwargs...) = 2
-get_booth_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_booth_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_booth_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_booth_nlin(; n::Int = default_nvar, kwargs...) = 2
+get_booth_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_booth_nequ(; n::Int = default_nvar, kwargs...) = 2
+get_booth_nineq(; n::Int = default_nvar, kwargs...) = 0

@@ -16,6 +16,7 @@ hs221_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1007/978-3-642-61582-5",
   :notes => raw"""
 Hock and Schittkowski problem number 221.
@@ -40,9 +41,9 @@ Problem 221 in
   """,
   :lib => "HS2:221",
 )
-get_hs221_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_hs221_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_hs221_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs221_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs221_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs221_nineq(; n::Integer = default_nvar, kwargs...) = 1
+get_hs221_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_hs221_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_hs221_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs221_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs221_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs221_nineq(; n::Int = default_nvar, kwargs...) = 1

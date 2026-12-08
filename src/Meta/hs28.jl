@@ -16,6 +16,7 @@ hs28_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS28.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 28.
@@ -48,10 +49,10 @@ A. Montoison, Montreal, 04/2018.
   """,
   :lib => "CUTEst:HS28, HS:28",
 )
-get_hs28_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs28_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_hs28_nlin(; n::Integer = default_nvar, kwargs...) = 1
-get_hs28_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_hs28_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_hs28_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_hs28_nls_nequ(; n::Integer = default_nvar, kwargs...) = 2
+get_hs28_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs28_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_hs28_nlin(; n::Int = default_nvar, kwargs...) = 1
+get_hs28_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_hs28_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_hs28_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_hs28_nls_nequ(; n::Int = default_nvar, kwargs...) = 2

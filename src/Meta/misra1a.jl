@@ -16,6 +16,7 @@ misra1a_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/MISRA1A.SIF",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/misra1a.dat
@@ -75,10 +76,10 @@ SIF input: Nick Gould and Tyrone Rees, Oct 2015
 """,
   :lib => "CUTEst:MISRA1A, NIST:misra1a",
 )
-get_misra1a_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_misra1a_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_misra1a_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_misra1a_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_misra1a_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_misra1a_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_misra1a_nls_nequ(; n::Integer = default_nvar, kwargs...) = 14
+get_misra1a_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_misra1a_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_misra1a_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_misra1a_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_misra1a_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_misra1a_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_misra1a_nls_nequ(; n::Int = default_nvar, kwargs...) = 14

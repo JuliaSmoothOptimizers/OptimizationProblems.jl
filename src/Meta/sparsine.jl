@@ -16,6 +16,7 @@ sparsine_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/SPARSINE.SIF",
   :notes => raw"""
 A sparse problem involving sine functions
@@ -48,9 +49,9 @@ SIF input: Nick Gould, November 1995
   """,
   :lib => "CUTEst:SPARSINE, Luksan:52",
 )
-get_sparsine_nvar(; n::Integer = default_nvar, kwargs...) = max(10, n)
-get_sparsine_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_sparsine_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_sparsine_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_sparsine_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_sparsine_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_sparsine_nvar(; n::Int = default_nvar, kwargs...) = max(10, n)
+get_sparsine_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_sparsine_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_sparsine_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_sparsine_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_sparsine_nineq(; n::Int = default_nvar, kwargs...) = 0

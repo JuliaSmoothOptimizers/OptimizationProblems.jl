@@ -16,6 +16,7 @@ broydn7d_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/BROYDN7D.SIF",
   :notes => raw"""
 A seven diagonal variant of the Broyden tridiagonal system,
@@ -78,9 +79,9 @@ D. Orban, Montreal, 08/2015.
   """,
   :lib => "CUTEst:BROYDN7D, Luksan:3",
 )
-get_broydn7d_nvar(; n::Integer = default_nvar, kwargs...) = 2 * max(1, div(n, 2))
-get_broydn7d_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_broydn7d_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_broydn7d_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_broydn7d_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_broydn7d_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_broydn7d_nvar(; n::Int = default_nvar, kwargs...) = 2 * max(1, div(n, 2))
+get_broydn7d_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_broydn7d_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_broydn7d_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_broydn7d_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_broydn7d_nineq(; n::Int = default_nvar, kwargs...) = 0

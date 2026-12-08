@@ -16,6 +16,7 @@ hs107_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS107.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 107.
@@ -53,9 +54,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS107, HS:107",
 )
-get_hs107_nvar(; n::Integer = default_nvar, kwargs...) = 9
-get_hs107_ncon(; n::Integer = default_nvar, kwargs...) = 6
-get_hs107_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs107_nnln(; n::Integer = default_nvar, kwargs...) = 6
-get_hs107_nequ(; n::Integer = default_nvar, kwargs...) = 6
-get_hs107_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs107_nvar(; n::Int = default_nvar, kwargs...) = 9
+get_hs107_ncon(; n::Int = default_nvar, kwargs...) = 6
+get_hs107_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs107_nnln(; n::Int = default_nvar, kwargs...) = 6
+get_hs107_nequ(; n::Int = default_nvar, kwargs...) = 6
+get_hs107_nineq(; n::Int = default_nvar, kwargs...) = 0

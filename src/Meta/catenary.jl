@@ -16,6 +16,7 @@ catenary_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :academic,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/CATENARY.SIF",
   :notes => raw"""
 The classical problem of the hanging catenary.  Here the catenary consists
@@ -47,9 +48,9 @@ SIF input: Ph. L. Toint, May 1993.
   """,
   :lib => "CUTEst:CATENARY",
 )
-get_catenary_nvar(; n::Integer = default_nvar, kwargs...) = max(6, 3 * max(1, div(n, 3)))
-get_catenary_ncon(; n::Integer = default_nvar, kwargs...) = max(2, max(1, div(n, 3))) - 1
-get_catenary_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_catenary_nnln(; n::Integer = default_nvar, kwargs...) = max(2, max(1, div(n, 3))) - 1
-get_catenary_nequ(; n::Integer = default_nvar, kwargs...) = max(2, max(1, div(n, 3))) - 1
-get_catenary_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_catenary_nvar(; n::Int = default_nvar, kwargs...) = max(6, 3 * max(1, div(n, 3)))
+get_catenary_ncon(; n::Int = default_nvar, kwargs...) = max(2, max(1, div(n, 3))) - 1
+get_catenary_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_catenary_nnln(; n::Int = default_nvar, kwargs...) = max(2, max(1, div(n, 3))) - 1
+get_catenary_nequ(; n::Int = default_nvar, kwargs...) = max(2, max(1, div(n, 3))) - 1
+get_catenary_nineq(; n::Int = default_nvar, kwargs...) = 0

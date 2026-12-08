@@ -16,6 +16,7 @@ brownal_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/BROWNAL.SIF",
   :notes => raw"""
 The Brown almost linear problem in variable dimension.  This is a nonlinear
@@ -46,10 +47,10 @@ SIF input: Ph. Toint, Dec 1989.
   """,
   :lib => "CUTEst:BROWNAL",
 )
-get_brownal_nvar(; n::Integer = default_nvar, kwargs...) = 1 * n + 0
-get_brownal_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_brownal_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_brownal_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_brownal_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_brownal_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_brownal_nls_nequ(; n::Integer = default_nvar, kwargs...) = 1 * n
+get_brownal_nvar(; n::Int = default_nvar, kwargs...) = 1 * n + 0
+get_brownal_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_brownal_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_brownal_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_brownal_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_brownal_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_brownal_nls_nequ(; n::Int = default_nvar, kwargs...) = 1 * n

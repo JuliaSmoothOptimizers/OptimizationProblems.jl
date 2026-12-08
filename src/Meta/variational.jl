@@ -16,6 +16,7 @@ variational_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => false,
   :origin => :academic,
+  :implementation => :both,
   :url => "https://www.researchgate.net/publication/325314400_Sparse_Test_Problems_for_Unconstrained_Optimization",
   :notes => raw"""
 Discretization of a variational problem
@@ -46,10 +47,10 @@ Discretization of a variational problem
   :lib => "LuksanSparse:15",
 )
 
-get_variational_nvar(; n::Integer = default_nvar, kwargs...) = n
-get_variational_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_variational_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_variational_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_variational_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_variational_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_variational_nls_nequ(; n::Integer = default_nvar, kwargs...) = 0
+get_variational_nvar(; n::Int = default_nvar, kwargs...) = n
+get_variational_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_variational_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_variational_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_variational_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_variational_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_variational_nls_nequ(; n::Int = default_nvar, kwargs...) = 0

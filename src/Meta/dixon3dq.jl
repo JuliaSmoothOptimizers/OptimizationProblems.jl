@@ -16,6 +16,7 @@ dixon3dq_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/DIXON3DQ.SIF",
   :notes => raw"""
 Dixon's tridiagonal quadratic.
@@ -43,10 +44,10 @@ SIF input: Ph. Toint, Dec 1989.
   """,
   :lib => "CUTEst:DIXON3DQ",
 )
-get_dixon3dq_nvar(; n::Integer = default_nvar, kwargs...) = 1 * n + 0
-get_dixon3dq_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_dixon3dq_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_dixon3dq_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_dixon3dq_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_dixon3dq_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_dixon3dq_nls_nequ(; n::Integer = default_nvar, kwargs...) = n
+get_dixon3dq_nvar(; n::Int = default_nvar, kwargs...) = 1 * n + 0
+get_dixon3dq_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_dixon3dq_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_dixon3dq_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_dixon3dq_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_dixon3dq_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_dixon3dq_nls_nequ(; n::Int = default_nvar, kwargs...) = n

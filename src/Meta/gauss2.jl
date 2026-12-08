@@ -16,6 +16,7 @@ gauss2_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/GAUSS2.SIF",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/gauss2.dat
@@ -73,10 +74,10 @@ SIF input: Nick Gould and Tyrone Rees, Oct 2015
 """,
   :lib => "CUTEst:GAUSS2, NIST:Gauss2",
 )
-get_gauss2_nvar(; n::Integer = default_nvar, kwargs...) = 8
-get_gauss2_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_gauss2_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_gauss2_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_gauss2_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_gauss2_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_gauss2_nls_nequ(; n::Integer = default_nvar, kwargs...) = 250
+get_gauss2_nvar(; n::Int = default_nvar, kwargs...) = 8
+get_gauss2_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_gauss2_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_gauss2_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_gauss2_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_gauss2_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_gauss2_nls_nequ(; n::Int = default_nvar, kwargs...) = 250

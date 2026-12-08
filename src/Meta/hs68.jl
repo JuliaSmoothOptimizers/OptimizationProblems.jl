@@ -16,6 +16,7 @@ hs68_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS68.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 68.
@@ -53,9 +54,9 @@ classification GGR-P1-1
   """,
   :lib => "CUTEst:HS68, HS:68",
 )
-get_hs68_nvar(; n::Integer = default_nvar, kwargs...) = 4
-get_hs68_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs68_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs68_nnln(; n::Integer = default_nvar, kwargs...) = 2
-get_hs68_nequ(; n::Integer = default_nvar, kwargs...) = 2
-get_hs68_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs68_nvar(; n::Int = default_nvar, kwargs...) = 4
+get_hs68_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs68_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs68_nnln(; n::Int = default_nvar, kwargs...) = 2
+get_hs68_nequ(; n::Int = default_nvar, kwargs...) = 2
+get_hs68_nineq(; n::Int = default_nvar, kwargs...) = 0

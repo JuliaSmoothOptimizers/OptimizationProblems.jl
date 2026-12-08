@@ -16,6 +16,7 @@ hs245_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1007/978-3-642-61582-5",
   :notes => raw"""
 Hock and Schittkowski problem number 245.
@@ -40,9 +41,9 @@ Problem 245 in
   """,
   :lib => "HS2:245",
 )
-get_hs245_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs245_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_hs245_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs245_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_hs245_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs245_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs245_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs245_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_hs245_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs245_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_hs245_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs245_nineq(; n::Int = default_nvar, kwargs...) = 0

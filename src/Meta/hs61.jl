@@ -16,6 +16,7 @@ hs61_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS61.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 61.
@@ -45,9 +46,9 @@ SIF input: Ph.L. Toint, November 1990.
   """,
   :lib => "CUTEst:HS61, HS:61",
 )
-get_hs61_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs61_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs61_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs61_nnln(; n::Integer = default_nvar, kwargs...) = 2
-get_hs61_nequ(; n::Integer = default_nvar, kwargs...) = 2
-get_hs61_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs61_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs61_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs61_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs61_nnln(; n::Int = default_nvar, kwargs...) = 2
+get_hs61_nequ(; n::Int = default_nvar, kwargs...) = 2
+get_hs61_nineq(; n::Int = default_nvar, kwargs...) = 0

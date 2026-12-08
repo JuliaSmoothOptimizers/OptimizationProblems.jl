@@ -16,6 +16,7 @@ arglinb_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1145/355934.355936, https://bitbucket.org/optrove/sif/src/master/ARGLINB.SIF",
   :notes => raw"""
 Linear function - rank 1
@@ -45,10 +46,10 @@ SIF input: Ph. Toint, Dec 1989.
 """,
   :lib => "CUTEst:ARGLINB",
 )
-get_arglinb_nvar(; n::Integer = default_nvar, kwargs...) = 1 * n + 0
-get_arglinb_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_arglinb_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_arglinb_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_arglinb_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_arglinb_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_arglinb_nls_nequ(; n::Integer = default_nvar, kwargs...) = 2 * n
+get_arglinb_nvar(; n::Int = default_nvar, kwargs...) = 1 * n + 0
+get_arglinb_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_arglinb_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_arglinb_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_arglinb_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_arglinb_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_arglinb_nls_nequ(; n::Int = default_nvar, kwargs...) = 2 * n

@@ -16,6 +16,7 @@ hs15_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS15.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 15.
@@ -46,9 +47,9 @@ classification SQR2-AN-2-2
   """,
   :lib => "CUTEst:HS15, HS:15",
 )
-get_hs15_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_hs15_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs15_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs15_nnln(; n::Integer = default_nvar, kwargs...) = 2
-get_hs15_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs15_nineq(; n::Integer = default_nvar, kwargs...) = 2
+get_hs15_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_hs15_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs15_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs15_nnln(; n::Int = default_nvar, kwargs...) = 2
+get_hs15_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs15_nineq(; n::Int = default_nvar, kwargs...) = 2

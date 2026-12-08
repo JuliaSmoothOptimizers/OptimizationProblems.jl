@@ -16,6 +16,7 @@ hs64_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS64.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 64.
@@ -48,9 +49,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS64, HS:64",
 )
-get_hs64_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs64_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_hs64_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs64_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs64_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs64_nineq(; n::Integer = default_nvar, kwargs...) = 1
+get_hs64_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs64_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_hs64_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs64_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs64_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs64_nineq(; n::Int = default_nvar, kwargs...) = 1

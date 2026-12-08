@@ -16,6 +16,7 @@ hs243_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1007/978-3-642-61582-5",
   :notes => raw"""
 Hock and Schittkowski problem number 243.
@@ -40,9 +41,9 @@ Problem 243 in
   """,
   :lib => "HS2:243",
 )
-get_hs243_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs243_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_hs243_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs243_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_hs243_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs243_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs243_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs243_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_hs243_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs243_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_hs243_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs243_nineq(; n::Int = default_nvar, kwargs...) = 0

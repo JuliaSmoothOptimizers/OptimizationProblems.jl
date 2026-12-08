@@ -16,6 +16,7 @@ clnlbeam_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://onlinelibrary.wiley.com/doi/abs/10.1002/oca.4660120103, https://bitbucket.org/optrove/sif/src/master/CLNLBEAM.SIF",
   :notes => raw"""
 The clnlbeam problem
@@ -49,9 +50,9 @@ SIF input: Ph. Toint, Nov 1993.
   """,
   :lib => "CUTEst:CLNLBEAM",
 )
-get_clnlbeam_nvar(; n::Integer = default_nvar, kwargs...) = 3 * div(max(n, 6) - 3, 3) + 3
-get_clnlbeam_ncon(; n::Integer = default_nvar, kwargs...) = 2 * div(max(n, 6) - 3, 3)
-get_clnlbeam_nlin(; n::Integer = default_nvar, kwargs...) = div(max(n, 6) - 3, 3)
-get_clnlbeam_nnln(; n::Integer = default_nvar, kwargs...) = div(max(n, 6) - 3, 3)
-get_clnlbeam_nequ(; n::Integer = default_nvar, kwargs...) = 2 * div(max(n, 6) - 3, 3)
-get_clnlbeam_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_clnlbeam_nvar(; n::Int = default_nvar, kwargs...) = 3 * div(max(n, 6) - 3, 3) + 3
+get_clnlbeam_ncon(; n::Int = default_nvar, kwargs...) = 2 * div(max(n, 6) - 3, 3)
+get_clnlbeam_nlin(; n::Int = default_nvar, kwargs...) = div(max(n, 6) - 3, 3)
+get_clnlbeam_nnln(; n::Int = default_nvar, kwargs...) = div(max(n, 6) - 3, 3)
+get_clnlbeam_nequ(; n::Int = default_nvar, kwargs...) = 2 * div(max(n, 6) - 3, 3)
+get_clnlbeam_nineq(; n::Int = default_nvar, kwargs...) = 0

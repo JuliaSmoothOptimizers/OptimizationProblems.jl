@@ -16,6 +16,7 @@ hs316_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :academic,
+  :implementation => :both,
   :url => "https://doi.org/10.1007/978-3-642-61582-5",
   :notes => raw"""
 Schittkowski problem number 316.
@@ -43,9 +44,9 @@ M. Gollier, Montréal, 05/2023
   """,
   :lib => "HS2:316",
 )
-get_hs316_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_hs316_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_hs316_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs316_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs316_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_hs316_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs316_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_hs316_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_hs316_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs316_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs316_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_hs316_nineq(; n::Int = default_nvar, kwargs...) = 0

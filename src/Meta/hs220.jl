@@ -16,6 +16,7 @@ hs220_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1007/978-3-642-61582-5",
   :notes => raw"""
 Hock and Schittkowski problem number 220.
@@ -40,9 +41,9 @@ Problem 220 in
   """,
   :lib => "HS2:220",
 )
-get_hs220_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_hs220_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_hs220_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs220_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs220_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_hs220_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs220_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_hs220_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_hs220_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs220_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs220_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_hs220_nineq(; n::Int = default_nvar, kwargs...) = 0

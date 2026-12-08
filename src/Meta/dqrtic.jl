@@ -16,6 +16,7 @@ dqrtic_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://bitbucket.org/optrove/sif/src/master/DQRTIC.SIF",
   :notes => raw"""
 Variable dimension diagonal quartic problem.
@@ -54,9 +55,9 @@ D. Orban, Montreal, 08/2015.
   """,
   :lib => "CUTEst:DQRTIC, Luksan:23",
 )
-get_dqrtic_nvar(; n::Integer = default_nvar, kwargs...) = 1 * n + 0
-get_dqrtic_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_dqrtic_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_dqrtic_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_dqrtic_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_dqrtic_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_dqrtic_nvar(; n::Int = default_nvar, kwargs...) = 1 * n + 0
+get_dqrtic_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_dqrtic_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_dqrtic_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_dqrtic_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_dqrtic_nineq(; n::Int = default_nvar, kwargs...) = 0

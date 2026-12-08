@@ -16,6 +16,7 @@ hs27_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS27.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 27.
@@ -46,9 +47,9 @@ A. Cebola, Curitiba 10/2016.
   """,
   :lib => "CUTEst:HS27, HS:27",
 )
-get_hs27_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs27_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_hs27_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs27_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs27_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_hs27_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs27_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs27_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_hs27_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs27_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs27_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_hs27_nineq(; n::Int = default_nvar, kwargs...) = 0

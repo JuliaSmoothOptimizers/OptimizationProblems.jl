@@ -16,6 +16,7 @@ triangle_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.2172/834714",
   :notes => raw"""
 Minimize the time taken for a robot arm to travel between two points.
@@ -38,9 +39,9 @@ Argonne National Labs Technical Report ANL/MCS-246 (2004)
     """,
   :lib => "COPS:18",
 )
-get_triangle_nvar(; n::Integer = default_nvar, kwargs...) = 8
-get_triangle_ncon(; n::Integer = default_nvar, kwargs...) = 3
-get_triangle_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_triangle_nnln(; n::Integer = default_nvar, kwargs...) = 3
-get_triangle_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_triangle_nineq(; n::Integer = default_nvar, kwargs...) = 3
+get_triangle_nvar(; n::Int = default_nvar, kwargs...) = 8
+get_triangle_ncon(; n::Int = default_nvar, kwargs...) = 3
+get_triangle_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_triangle_nnln(; n::Int = default_nvar, kwargs...) = 3
+get_triangle_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_triangle_nineq(; n::Int = default_nvar, kwargs...) = 3

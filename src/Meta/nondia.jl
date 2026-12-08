@@ -16,6 +16,7 @@ nondia_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/NONDIA.SIF",
   :notes => raw"""
 The Shanno nondiagonal extension of Rosenbrock function.
@@ -56,9 +57,9 @@ SIF input: Ph. Toint, Dec 1989.
   """,
   :lib => "CUTEst:NONDIA, Luksan:44",
 )
-get_nondia_nvar(; n::Integer = default_nvar, kwargs...) = 1 * n + 0
-get_nondia_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_nondia_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_nondia_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_nondia_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_nondia_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_nondia_nvar(; n::Int = default_nvar, kwargs...) = 1 * n + 0
+get_nondia_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_nondia_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_nondia_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_nondia_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_nondia_nineq(; n::Int = default_nvar, kwargs...) = 0

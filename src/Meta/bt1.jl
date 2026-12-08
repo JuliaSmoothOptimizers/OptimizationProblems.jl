@@ -16,6 +16,7 @@ bt1_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/BT1.SIF",
   :notes => raw"""
 classification QQR2-AN-2-1
@@ -51,9 +52,9 @@ SIF input: Ph. Toint, June 1993.
   """,
   :lib => "CUTEst:BT1",
 )
-get_bt1_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_bt1_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_bt1_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_bt1_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_bt1_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_bt1_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_bt1_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_bt1_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_bt1_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_bt1_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_bt1_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_bt1_nineq(; n::Int = default_nvar, kwargs...) = 0

@@ -16,6 +16,7 @@ AMPGO22_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "http://infinity77.net/global_optimization/test_functions_1d.html#d-test-functions",
   :notes => raw"""
 A one dimensional optimization problem
@@ -37,9 +38,9 @@ S. Goyette, Sherbrooke 2016/2017
 """,
   :lib => "AMPGO:22",
 )
-get_AMPGO22_nvar(; n::Integer = default_nvar, kwargs...) = 1
-get_AMPGO22_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_AMPGO22_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_AMPGO22_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_AMPGO22_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_AMPGO22_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_AMPGO22_nvar(; n::Int = default_nvar, kwargs...) = 1
+get_AMPGO22_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_AMPGO22_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_AMPGO22_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_AMPGO22_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_AMPGO22_nineq(; n::Int = default_nvar, kwargs...) = 0

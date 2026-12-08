@@ -16,6 +16,7 @@ channel_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/CHANNEL.SIF",
   :notes => raw"""
 Flow in a Channel
@@ -49,11 +50,11 @@ SIF input: Nick Gould, November 2000
     """,
   :lib => "CUTEst:CHANNEL, COPS:7",
 )
-get_channel_nvar(; n::Integer = default_nvar, kwargs...) = 8 * max(2, div(n, 8))
-get_channel_ncon(; n::Integer = default_nvar, kwargs...) =
+get_channel_nvar(; n::Int = default_nvar, kwargs...) = 8 * max(2, div(n, 8))
+get_channel_ncon(; n::Int = default_nvar, kwargs...) =
   4 * (max(2, div(n, 8)) - 1) + max(2, div(n, 8)) * 4 + 4
-get_channel_nlin(; n::Integer = default_nvar, kwargs...) = (max(2, div(n, 8)) - 1) * 4 + 4
-get_channel_nnln(; n::Integer = default_nvar, kwargs...) = max(2, div(n, 8)) * 4
-get_channel_nequ(; n::Integer = default_nvar, kwargs...) =
+get_channel_nlin(; n::Int = default_nvar, kwargs...) = (max(2, div(n, 8)) - 1) * 4 + 4
+get_channel_nnln(; n::Int = default_nvar, kwargs...) = max(2, div(n, 8)) * 4
+get_channel_nequ(; n::Int = default_nvar, kwargs...) =
   4 * (max(2, div(n, 8)) - 1) + max(2, div(n, 8)) * 4 + 4
-get_channel_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_channel_nineq(; n::Int = default_nvar, kwargs...) = 0

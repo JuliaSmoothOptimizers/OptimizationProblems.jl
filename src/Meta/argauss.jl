@@ -16,6 +16,7 @@ argauss_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1145/355934.355936, https://bitbucket.org/optrove/sif/src/master/ARGAUSS.SIF",
   :notes => raw"""
 SIF input: Ph. Toint, Dec 1989.
@@ -47,9 +48,9 @@ SIF input: Ph. Toint, Dec 1989.
 """,
   :lib => "CUTEst:ARGAUSS",
 )
-get_argauss_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_argauss_ncon(; n::Integer = default_nvar, kwargs...) = 15
-get_argauss_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_argauss_nnln(; n::Integer = default_nvar, kwargs...) = 15
-get_argauss_nequ(; n::Integer = default_nvar, kwargs...) = 15
-get_argauss_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_argauss_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_argauss_ncon(; n::Int = default_nvar, kwargs...) = 15
+get_argauss_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_argauss_nnln(; n::Int = default_nvar, kwargs...) = 15
+get_argauss_nequ(; n::Int = default_nvar, kwargs...) = 15
+get_argauss_nineq(; n::Int = default_nvar, kwargs...) = 0

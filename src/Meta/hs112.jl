@@ -16,6 +16,7 @@ hs112_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS112.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 112.
@@ -55,9 +56,9 @@ N. Antunes, Curitiba, 10/2016.
   """,
   :lib => "CUTEst:HS112, HS:112",
 )
-get_hs112_nvar(; n::Integer = default_nvar, kwargs...) = 10
-get_hs112_ncon(; n::Integer = default_nvar, kwargs...) = 3
-get_hs112_nlin(; n::Integer = default_nvar, kwargs...) = 3
-get_hs112_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_hs112_nequ(; n::Integer = default_nvar, kwargs...) = 3
-get_hs112_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs112_nvar(; n::Int = default_nvar, kwargs...) = 10
+get_hs112_ncon(; n::Int = default_nvar, kwargs...) = 3
+get_hs112_nlin(; n::Int = default_nvar, kwargs...) = 3
+get_hs112_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_hs112_nequ(; n::Int = default_nvar, kwargs...) = 3
+get_hs112_nineq(; n::Int = default_nvar, kwargs...) = 0

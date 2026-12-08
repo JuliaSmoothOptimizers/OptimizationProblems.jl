@@ -16,6 +16,7 @@ hs32_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS32.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 32.
@@ -48,9 +49,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS32, HS:32",
 )
-get_hs32_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs32_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs32_nlin(; n::Integer = default_nvar, kwargs...) = 1
-get_hs32_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs32_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_hs32_nineq(; n::Integer = default_nvar, kwargs...) = 1
+get_hs32_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs32_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs32_nlin(; n::Int = default_nvar, kwargs...) = 1
+get_hs32_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs32_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_hs32_nineq(; n::Int = default_nvar, kwargs...) = 1

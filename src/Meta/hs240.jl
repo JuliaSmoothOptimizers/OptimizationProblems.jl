@@ -16,6 +16,7 @@ hs240_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1007/978-3-642-61582-5",
   :notes => raw"""
 Hock and Schittkowski problem number 240.
@@ -40,9 +41,9 @@ Problem 240 in
   """,
   :lib => "HS2:240",
 )
-get_hs240_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs240_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_hs240_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs240_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_hs240_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs240_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs240_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs240_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_hs240_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs240_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_hs240_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs240_nineq(; n::Int = default_nvar, kwargs...) = 0

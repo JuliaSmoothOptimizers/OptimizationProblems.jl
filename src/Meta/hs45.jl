@@ -16,6 +16,7 @@ hs45_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS45.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 45.
@@ -48,9 +49,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS45, HS:45",
 )
-get_hs45_nvar(; n::Integer = default_nvar, kwargs...) = 5
-get_hs45_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_hs45_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs45_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_hs45_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs45_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs45_nvar(; n::Int = default_nvar, kwargs...) = 5
+get_hs45_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_hs45_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs45_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_hs45_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs45_nineq(; n::Int = default_nvar, kwargs...) = 0

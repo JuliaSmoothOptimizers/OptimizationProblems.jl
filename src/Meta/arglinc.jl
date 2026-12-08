@@ -16,6 +16,7 @@ arglinc_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1145/355934.355936, https://bitbucket.org/optrove/sif/src/master/ARGLINC.SIF",
   :notes => raw"""
 Linear function - rank 1, zero columns and rows
@@ -45,9 +46,9 @@ SIF input: Ph. Toint, Dec 1989.
 """,
   :lib => "CUTEst:ARGLINC",
 )
-get_arglinc_nvar(; n::Integer = default_nvar, kwargs...) = 1 * n + 0
-get_arglinc_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_arglinc_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_arglinc_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_arglinc_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_arglinc_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_arglinc_nvar(; n::Int = default_nvar, kwargs...) = 1 * n + 0
+get_arglinc_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_arglinc_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_arglinc_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_arglinc_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_arglinc_nineq(; n::Int = default_nvar, kwargs...) = 0

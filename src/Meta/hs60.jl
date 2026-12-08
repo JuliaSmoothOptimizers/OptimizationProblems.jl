@@ -16,6 +16,7 @@ hs60_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS60.SIF",
   :notes => raw"""
         Hock and Schittkowski problem number 60.
@@ -48,9 +49,9 @@ SIF input: J-M Collin, April 1990.
   """,
   :lib => "CUTEst:HS60, HS:60",
 )
-get_hs60_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_hs60_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_hs60_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs60_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs60_nequ(; n::Integer = default_nvar, kwargs...) = 1
-get_hs60_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs60_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_hs60_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_hs60_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs60_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs60_nequ(; n::Int = default_nvar, kwargs...) = 1
+get_hs60_nineq(; n::Int = default_nvar, kwargs...) = 0

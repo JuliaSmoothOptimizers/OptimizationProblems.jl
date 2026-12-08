@@ -16,6 +16,7 @@ hs39_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS39.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 39.
@@ -46,9 +47,9 @@ D. Cabral, Curitiba, 10/2016.
   """,
   :lib => "CUTEst:HS39, HS:39",
 )
-get_hs39_nvar(; n::Integer = default_nvar, kwargs...) = 4
-get_hs39_ncon(; n::Integer = default_nvar, kwargs...) = 2
-get_hs39_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs39_nnln(; n::Integer = default_nvar, kwargs...) = 2
-get_hs39_nequ(; n::Integer = default_nvar, kwargs...) = 2
-get_hs39_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs39_nvar(; n::Int = default_nvar, kwargs...) = 4
+get_hs39_ncon(; n::Int = default_nvar, kwargs...) = 2
+get_hs39_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs39_nnln(; n::Int = default_nvar, kwargs...) = 2
+get_hs39_nequ(; n::Int = default_nvar, kwargs...) = 2
+get_hs39_nineq(; n::Int = default_nvar, kwargs...) = 0

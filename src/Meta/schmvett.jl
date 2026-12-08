@@ -16,6 +16,7 @@ schmvett_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/SCHMVETT.SIF",
   :notes => raw"""
 The Schmidt and Vetters problem.
@@ -57,9 +58,9 @@ SIF input: Ph. Toint, Dec 1989.
   """,
   :lib => "CUTEst:SCHMVETT, Luksan:49",
 )
-get_schmvett_nvar(; n::Integer = default_nvar, kwargs...) = 1 * n + 0
-get_schmvett_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_schmvett_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_schmvett_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_schmvett_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_schmvett_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_schmvett_nvar(; n::Int = default_nvar, kwargs...) = 1 * n + 0
+get_schmvett_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_schmvett_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_schmvett_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_schmvett_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_schmvett_nineq(; n::Int = default_nvar, kwargs...) = 0

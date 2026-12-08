@@ -16,6 +16,7 @@ hs81_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS81.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 81.
@@ -54,9 +55,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS81, HS:81",
 )
-get_hs81_nvar(; n::Integer = default_nvar, kwargs...) = 5
-get_hs81_ncon(; n::Integer = default_nvar, kwargs...) = 3
-get_hs81_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs81_nnln(; n::Integer = default_nvar, kwargs...) = 3
-get_hs81_nequ(; n::Integer = default_nvar, kwargs...) = 3
-get_hs81_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_hs81_nvar(; n::Int = default_nvar, kwargs...) = 5
+get_hs81_ncon(; n::Int = default_nvar, kwargs...) = 3
+get_hs81_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs81_nnln(; n::Int = default_nvar, kwargs...) = 3
+get_hs81_nequ(; n::Int = default_nvar, kwargs...) = 3
+get_hs81_nineq(; n::Int = default_nvar, kwargs...) = 0

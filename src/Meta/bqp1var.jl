@@ -16,6 +16,7 @@ bqp1var_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/BQP1VAR.SIF",
   :notes => raw"""
 classification QBR2-AN-1-0
@@ -39,9 +40,9 @@ SIF input: Nick Gould, March 1992
   """,
   :lib => "CUTEst:BQP1VAR",
 )
-get_bqp1var_nvar(; n::Integer = default_nvar, kwargs...) = 1
-get_bqp1var_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_bqp1var_nlin(; n::Integer = default_nvar, kwargs...) = 1
-get_bqp1var_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_bqp1var_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_bqp1var_nineq(; n::Integer = default_nvar, kwargs...) = 1
+get_bqp1var_nvar(; n::Int = default_nvar, kwargs...) = 1
+get_bqp1var_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_bqp1var_nlin(; n::Int = default_nvar, kwargs...) = 1
+get_bqp1var_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_bqp1var_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_bqp1var_nineq(; n::Int = default_nvar, kwargs...) = 1

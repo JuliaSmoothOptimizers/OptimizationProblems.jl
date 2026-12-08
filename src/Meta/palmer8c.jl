@@ -16,6 +16,7 @@ palmer8c_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/PALMER8C.SIF",
   :notes => raw"""
 A linear least squares problem arising from chemical kinetics.
@@ -45,10 +46,10 @@ SIF input: Nick Gould, 1992.
 """,
   :lib => "CUTEst:PALMER8C",
 )
-get_palmer8c_nvar(; n::Integer = default_nvar, kwargs...) = 8
-get_palmer8c_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_palmer8c_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_palmer8c_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_palmer8c_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_palmer8c_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_palmer8c_nls_nequ(; n::Integer = default_nvar, kwargs...) = 12
+get_palmer8c_nvar(; n::Int = default_nvar, kwargs...) = 8
+get_palmer8c_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_palmer8c_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_palmer8c_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_palmer8c_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_palmer8c_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_palmer8c_nls_nequ(; n::Int = default_nvar, kwargs...) = 12

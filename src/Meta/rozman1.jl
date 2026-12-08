@@ -16,6 +16,7 @@ rozman1_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/rozman1.dat",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/rozman1.dat
@@ -64,10 +65,10 @@ Model:         Miscellaneous Class
 """,
   :lib => "NIST:Roszman1",
 )
-get_rozman1_nvar(; n::Integer = default_nvar, kwargs...) = 4
-get_rozman1_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_rozman1_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_rozman1_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_rozman1_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_rozman1_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_rozman1_nls_nequ(; n::Integer = default_nvar, kwargs...) = 25
+get_rozman1_nvar(; n::Int = default_nvar, kwargs...) = 4
+get_rozman1_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_rozman1_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_rozman1_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_rozman1_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_rozman1_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_rozman1_nls_nequ(; n::Int = default_nvar, kwargs...) = 25

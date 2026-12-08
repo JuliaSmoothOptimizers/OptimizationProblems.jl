@@ -16,6 +16,7 @@ rat42_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/RAT42.SIF",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/rat42.dat
@@ -78,10 +79,10 @@ SIF input: Nick Gould and Tyrone Rees, Oct 2015
 """,
   :lib => "CUTEst:RAT42, NIST:Rat42",
 )
-get_rat42_nvar(; n::Integer = default_nvar, kwargs...) = 3
-get_rat42_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_rat42_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_rat42_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_rat42_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_rat42_nineq(; n::Integer = default_nvar, kwargs...) = 0
-get_rat42_nls_nequ(; n::Integer = default_nvar, kwargs...) = 9
+get_rat42_nvar(; n::Int = default_nvar, kwargs...) = 3
+get_rat42_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_rat42_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_rat42_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_rat42_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_rat42_nineq(; n::Int = default_nvar, kwargs...) = 0
+get_rat42_nls_nequ(; n::Int = default_nvar, kwargs...) = 9

@@ -16,6 +16,7 @@ hs224_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://doi.org/10.1007/978-3-642-61582-5",
   :notes => raw"""
 Hock and Schittkowski problem number 224.
@@ -40,9 +41,9 @@ Problem 224 in
   """,
   :lib => "HS2:224",
 )
-get_hs224_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_hs224_ncon(; n::Integer = default_nvar, kwargs...) = 4
-get_hs224_nlin(; n::Integer = default_nvar, kwargs...) = 4
-get_hs224_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_hs224_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs224_nineq(; n::Integer = default_nvar, kwargs...) = 4
+get_hs224_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_hs224_ncon(; n::Int = default_nvar, kwargs...) = 4
+get_hs224_nlin(; n::Int = default_nvar, kwargs...) = 4
+get_hs224_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_hs224_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs224_nineq(; n::Int = default_nvar, kwargs...) = 4

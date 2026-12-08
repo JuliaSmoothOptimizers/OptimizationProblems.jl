@@ -16,6 +16,7 @@ curly_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf",
   :notes => raw"""
 A banded function with semi-bandwidth b and
@@ -56,9 +57,9 @@ D. Orban, Montreal, 08/2015.
   """,
   :lib => "",
 )
-get_curly_nvar(; n::Integer = default_nvar, kwargs...) = 1 * n + 0
-get_curly_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_curly_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_curly_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_curly_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_curly_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_curly_nvar(; n::Int = default_nvar, kwargs...) = 1 * n + 0
+get_curly_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_curly_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_curly_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_curly_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_curly_nineq(; n::Int = default_nvar, kwargs...) = 0

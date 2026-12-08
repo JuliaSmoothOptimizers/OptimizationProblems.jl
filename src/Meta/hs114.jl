@@ -16,6 +16,7 @@ hs114_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS114.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 114.
@@ -50,9 +51,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS114, HS:114",
 )
-get_hs114_nvar(; n::Integer = default_nvar, kwargs...) = 10
-get_hs114_ncon(; n::Integer = default_nvar, kwargs...) = 11
-get_hs114_nlin(; n::Integer = default_nvar, kwargs...) = 5
-get_hs114_nnln(; n::Integer = default_nvar, kwargs...) = 6
-get_hs114_nequ(; n::Integer = default_nvar, kwargs...) = 3
-get_hs114_nineq(; n::Integer = default_nvar, kwargs...) = 8
+get_hs114_nvar(; n::Int = default_nvar, kwargs...) = 10
+get_hs114_ncon(; n::Int = default_nvar, kwargs...) = 11
+get_hs114_nlin(; n::Int = default_nvar, kwargs...) = 5
+get_hs114_nnln(; n::Int = default_nvar, kwargs...) = 6
+get_hs114_nequ(; n::Int = default_nvar, kwargs...) = 3
+get_hs114_nineq(; n::Int = default_nvar, kwargs...) = 8

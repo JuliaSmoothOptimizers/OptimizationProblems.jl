@@ -16,6 +16,7 @@ hs100_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS100.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 100.
@@ -48,9 +49,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS100, HS:100",
 )
-get_hs100_nvar(; n::Integer = default_nvar, kwargs...) = 7
-get_hs100_ncon(; n::Integer = default_nvar, kwargs...) = 4
-get_hs100_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs100_nnln(; n::Integer = default_nvar, kwargs...) = 4
-get_hs100_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs100_nineq(; n::Integer = default_nvar, kwargs...) = 4
+get_hs100_nvar(; n::Int = default_nvar, kwargs...) = 7
+get_hs100_ncon(; n::Int = default_nvar, kwargs...) = 4
+get_hs100_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs100_nnln(; n::Int = default_nvar, kwargs...) = 4
+get_hs100_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs100_nineq(; n::Int = default_nvar, kwargs...) = 4

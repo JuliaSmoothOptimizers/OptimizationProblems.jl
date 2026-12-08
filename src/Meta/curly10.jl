@@ -16,6 +16,7 @@ curly10_meta = Dict(
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/CURLY10.SIF",
   :notes => raw"""
 A banded function with semi-bandwidth b and
@@ -63,9 +64,9 @@ SIF input: Nick Gould, September 1997.
   """,
   :lib => "CUTEst:CURLY10",
 )
-get_curly10_nvar(; n::Integer = default_nvar, kwargs...) = 1 * n + 0
-get_curly10_ncon(; n::Integer = default_nvar, kwargs...) = 0
-get_curly10_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_curly10_nnln(; n::Integer = default_nvar, kwargs...) = 0
-get_curly10_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_curly10_nineq(; n::Integer = default_nvar, kwargs...) = 0
+get_curly10_nvar(; n::Int = default_nvar, kwargs...) = 1 * n + 0
+get_curly10_ncon(; n::Int = default_nvar, kwargs...) = 0
+get_curly10_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_curly10_nnln(; n::Int = default_nvar, kwargs...) = 0
+get_curly10_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_curly10_nineq(; n::Int = default_nvar, kwargs...) = 0

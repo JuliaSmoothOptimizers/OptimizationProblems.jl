@@ -16,6 +16,7 @@ hs10_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS10.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 10.
@@ -46,9 +47,9 @@ N. Antunes, Curitiba, 10/2016.
   """,
   :lib => "CUTEst:HS10, HS:10",
 )
-get_hs10_nvar(; n::Integer = default_nvar, kwargs...) = 2
-get_hs10_ncon(; n::Integer = default_nvar, kwargs...) = 1
-get_hs10_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs10_nnln(; n::Integer = default_nvar, kwargs...) = 1
-get_hs10_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs10_nineq(; n::Integer = default_nvar, kwargs...) = 1
+get_hs10_nvar(; n::Int = default_nvar, kwargs...) = 2
+get_hs10_ncon(; n::Int = default_nvar, kwargs...) = 1
+get_hs10_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs10_nnln(; n::Int = default_nvar, kwargs...) = 1
+get_hs10_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs10_nineq(; n::Int = default_nvar, kwargs...) = 1

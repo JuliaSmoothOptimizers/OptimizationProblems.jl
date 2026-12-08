@@ -51,7 +51,7 @@ Scan the text of `src/Meta/<name>.jl` and collect findings under three severity 
 - [ ] All six base getter functions are present (required for **all** problems, not only scalable ones):
   `get_<name>_nvar`, `get_<name>_ncon`, `get_<name>_nlin`, `get_<name>_nnln`, `get_<name>_nequ`, `get_<name>_nineq`
 - [ ] If `:objtype => :least_squares`, then `get_<name>_nls_nequ` is also present.
-- [ ] Each getter — including `get_<name>_nls_nequ` when present — has `n::Integer = default_nvar` as its first keyword argument and ends with `kwargs...`. Additional named keyword arguments with defaults (e.g. `nx`, `ny`, `nc`, `m`) are permitted between `n` and `kwargs...`.
+- [ ] Each getter — including `get_<name>_nls_nequ` when present — has `n::Int = default_nvar` as its first keyword argument and ends with `kwargs...`. Additional named keyword arguments with defaults (e.g. `nx`, `ny`, `nc`, `m`) are permitted between `n` and `kwargs...`.
 
 #### Field values (→ Error)
 
@@ -74,6 +74,7 @@ Scan the text of `src/Meta/<name>.jl` and collect findings under three severity 
 | `:is_feasible` | `true`, `false`, or `missing` |
 | `:defined_everywhere` | `true`, `false`, or `missing` |
 | `:origin` | One of `:academic :modelling :real :unknown` |
+| `:implementation` | One of `:both :jump :adnlpmodels` — must match which sibling files exist: `:both` if both `src/ADNLPProblems/<name>.jl` and `src/PureJuMP/<name>.jl` exist, `:jump` if only PureJuMP, `:adnlpmodels` if only ADNLPProblems |
 | `:url` | String — empty string `""` is OK; if non-empty, every comma-separated part must match `^https?://[^\s/$.?#][^\s]*$` (case-insensitive) |
 | `:notes` | Any string (raw strings allowed) |
 | `:origin_notes` | Any string (raw strings allowed) |

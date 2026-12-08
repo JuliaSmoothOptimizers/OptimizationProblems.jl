@@ -16,6 +16,7 @@ hs108_meta = Dict(
   :is_feasible => missing,
   :defined_everywhere => missing,
   :origin => :unknown,
+  :implementation => :both,
   :url => "https://bitbucket.org/optrove/sif/src/master/HS108.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 108.
@@ -48,9 +49,9 @@ A. Montoison, Montreal, 05/2018.
   """,
   :lib => "CUTEst:HS108, HS:108",
 )
-get_hs108_nvar(; n::Integer = default_nvar, kwargs...) = 9
-get_hs108_ncon(; n::Integer = default_nvar, kwargs...) = 12
-get_hs108_nlin(; n::Integer = default_nvar, kwargs...) = 0
-get_hs108_nnln(; n::Integer = default_nvar, kwargs...) = 12
-get_hs108_nequ(; n::Integer = default_nvar, kwargs...) = 0
-get_hs108_nineq(; n::Integer = default_nvar, kwargs...) = 12
+get_hs108_nvar(; n::Int = default_nvar, kwargs...) = 9
+get_hs108_ncon(; n::Int = default_nvar, kwargs...) = 12
+get_hs108_nlin(; n::Int = default_nvar, kwargs...) = 0
+get_hs108_nnln(; n::Int = default_nvar, kwargs...) = 12
+get_hs108_nequ(; n::Int = default_nvar, kwargs...) = 0
+get_hs108_nineq(; n::Int = default_nvar, kwargs...) = 12
