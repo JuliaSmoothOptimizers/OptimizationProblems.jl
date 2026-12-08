@@ -25,7 +25,7 @@ end
     @test x0 == nls.meta.x0
     nlp_fx = obj(nlp, x0)
     nls_fx = obj(nls, x0)
-    are_almost_same = (nlp_fx ≈ nls_fx) | (nlp_fx ≈ 2 * nls_fx)
+    are_almost_same = nlp_fx ≈ nls_fx
     if !(are_almost_same)
       @info "$prob : NLS $(nls_fx) ≈ NLP $(nlp_fx)"
     end
