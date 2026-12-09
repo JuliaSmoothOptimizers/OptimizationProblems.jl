@@ -7,10 +7,10 @@ function hs61(; n::Int = default_nvar, type::Type{T} = Float64, kwargs...) where
   end
   x0 = zeros(T, 3)
   function c!(cx, x)
-    cx[1] = 3 * x[1] - 2 * x[2]^2 - 7
-    cx[2] = 4 * x[1] - x[3]^2 - 11
+    cx[1] = 3 * x[1] - 2 * x[2]^2
+    cx[2] = 4 * x[1] - x[3]^2
     return cx
   end
-  lcon = ucon = T[0; 0]
+  lcon = ucon = T[7; 11]
   return ADNLPModels.ADNLPModel!(f, x0, c!, lcon, ucon, name = "hs61"; kwargs...)
 end
