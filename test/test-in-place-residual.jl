@@ -15,7 +15,7 @@ end
     x = nls.meta.x0
     Fx = similar(x, nls.nls_meta.nequ)
     pb = String(prob)
-    if VERSION ≥ v"1.7" && !occursin("palmer", pb) && (pb != "watson") # palmer residual allocate
+    if !occursin("palmer", pb) && (pb != "watson") # palmer residual allocate
       @allocated residual!(nls, x, Fx)
       @test (@allocated residual!(nls, x, Fx)) == 0
     end
