@@ -1,5 +1,6 @@
 export BOX2
 
+# this is a bogus change; do not merge me
 function BOX2(
   args...;
   n::Int = default_nvar,
