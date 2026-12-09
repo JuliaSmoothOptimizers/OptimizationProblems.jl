@@ -20,7 +20,7 @@ function broyden7d(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, 
     for i = 1:nh
       s += abs(x[i] + x[i + nh])^p
     end
-    return s
+    return s / 2
   end
   x0 = fill(-one(T), n)
   return ADNLPModels.ADNLPModel(f, x0, name = "broyden7d"; kwargs...)

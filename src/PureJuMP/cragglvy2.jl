@@ -14,7 +14,7 @@ function cragglvy2(args...; n::Int = default_nvar, kwargs...)
   @objective(
     nlp,
     Min,
-    sum(
+    0.5 * sum(
       (exp(x[2 * i - 1]) - x[2 * i])^4 +
       100 * (x[2 * i] - x[2 * i + 1])^6 +
       (tan(x[2 * i + 1] - x[2 * i + 2]))^4 +

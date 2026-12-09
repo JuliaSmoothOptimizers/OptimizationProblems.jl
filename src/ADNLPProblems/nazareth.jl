@@ -39,7 +39,7 @@ function nazareth(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, k
       end
       s += (n + i - sumtrig)^2
     end
-    return s / n
+    return s / (2n)
   end
   x0 = fill(one(T) / n, n)
   return ADNLPModels.ADNLPModel(f, x0, name = "nazareth", minimize = true; kwargs...)

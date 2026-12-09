@@ -14,7 +14,7 @@ function boundary(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, k
       xp = (i == n) ? zero(T) : x[i + 1]
       s += (2 * x[i] - xm - xp + (h^2 / 2) * (x[i] + i * h + 1)^3)^2
     end
-    return s
+    return s / 2
   end
 
   x0 = Vector{T}(undef, n)

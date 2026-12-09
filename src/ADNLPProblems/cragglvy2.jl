@@ -10,7 +10,7 @@ function cragglvy2(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, 
   n = max(2, n)
   @adjust_nvar_warn("cragglvy2", n_org, n)
   function f(x; n = length(x))
-    return sum(
+    return 1 // 2 * sum(
       (exp(x[2 * i - 1]) - x[2 * i])^4 +
       100 * (x[2 * i] - x[2 * i + 1])^6 +
       (tan(x[2 * i + 1] - x[2 * i + 2]))^4 +

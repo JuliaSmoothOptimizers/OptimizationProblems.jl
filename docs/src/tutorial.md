@@ -71,6 +71,8 @@ obj(nlp16_12, zeros(Float16, 12))
 ### Nonlinear Least Squares Problems (NLS)
 
 Some problems are classified as nonlinear least squares (NLS). These problems may provide both an `ADNLPModel` and an `ADNLSModel` implementation, and dispatch to one or the other using the `use_nls` keyword argument, see [`arglina`](https://github.com/JuliaSmoothOptimizers/OptimizationProblems.jl/blob/main/src/ADNLPProblems/arglina.jl) for a concrete example of this pattern.
+Both models consistently return the same objective, ½‖F(x)‖².
+Note that some other implementations (e.g., CUTEst) may define the objective as ‖F(x)‖² and/or mix both conventions across the problem suite.
 
 Using `ADNLSModel` can be preferable when a solver exploits the least-squares structure directly (residual vector and Jacobian), which is often more efficient and numerically robust than treating the same problem as a generic nonlinear program (`ADNLPModel`).
 
