@@ -17,7 +17,7 @@ dixmaanf_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://bitbucket.org/optrove/sif/src/master/DIXMAANF.SIF",
+  :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://github.com/ralna/SIF/blob/master/DIXMAANF.SIF",
   :notes => raw"""
 The Dixon-Maany test problem (version E by default)
 

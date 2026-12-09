@@ -17,7 +17,7 @@ tquartic_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/TQUARTIC.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/TQUARTIC.SIF",
   :notes => raw"""
 A quartic function with nontrivial groups and
    repetitious elements.

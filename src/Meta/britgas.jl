@@ -17,7 +17,7 @@ britgas_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BRITGAS.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BRITGAS.SIF",
   :notes => raw"""
 A simple high pressure gas network problem for British Gas.
 Invented Data, but real network.

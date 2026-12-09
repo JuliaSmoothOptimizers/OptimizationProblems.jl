@@ -17,7 +17,7 @@ morebv_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/MOREBV.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/MOREBV.SIF",
   :notes => raw"""
 The Boundary Value problem.
 This is the nonlinear least-squares version without fixed variables.

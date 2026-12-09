@@ -17,7 +17,7 @@ misra1a_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/MISRA1A.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/MISRA1A.SIF",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/misra1a.dat
 

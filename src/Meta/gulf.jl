@@ -17,7 +17,7 @@ gulf_meta = Dict(
   :defined_everywhere => false,
   :origin => :real,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/GULF.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/GULF.SIF",
   :notes => raw"""
 The Gulf research and development function for m = 99. 
 

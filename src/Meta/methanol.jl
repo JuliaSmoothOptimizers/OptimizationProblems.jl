@@ -17,7 +17,7 @@ methanol_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :jump,
-  :url => "https://bitbucket.org/optrove/sif/src/master/METHANOL.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/METHANOL.SIF",
   :notes => raw"""
 Methanol-to-Hydrocarbons Problem
 Collocation formulation

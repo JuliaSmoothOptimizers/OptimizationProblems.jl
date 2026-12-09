@@ -17,7 +17,7 @@ penalty2_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/PENALTY2.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/PENALTY2.SIF",
   :notes => raw"""
 The second penalty function
 This is a nonlinear least-squares problem with M=2*N groups.

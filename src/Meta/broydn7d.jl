@@ -17,7 +17,7 @@ broydn7d_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BROYDN7D.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BROYDN7D.SIF",
   :notes => raw"""
 A seven diagonal variant of the Broyden tridiagonal system,
 featuring a band far away from the diagonal.

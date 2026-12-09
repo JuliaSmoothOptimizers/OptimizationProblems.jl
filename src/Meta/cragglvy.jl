@@ -17,7 +17,7 @@ cragglvy_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CRAGGLVY.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CRAGGLVY.SIF",
   :notes => raw"""
 Extended Cragg and Levy problem.
 This problem is a sum of m  sets of 5 groups,

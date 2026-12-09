@@ -17,7 +17,7 @@ noncvxun_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/NONCVXUN.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/NONCVXUN.SIF",
   :notes => raw"""
 A nonconvex unconstrained function with a unique minimum value
 See discussion here https://github.com/JuliaSmoothOptimizers/CUTEst.jl/issues/321

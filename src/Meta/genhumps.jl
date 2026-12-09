@@ -17,7 +17,7 @@ genhumps_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://bitbucket.org/optrove/sif/src/master/GENHUMPS.SIF",
+  :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://github.com/ralna/SIF/blob/master/GENHUMPS.SIF",
   :notes => raw"""
 A multi-dimensional variant of HUMPS, a two dimensional function
 with a lot of humps. The density of humps increases with the

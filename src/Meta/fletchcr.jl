@@ -17,7 +17,7 @@ fletchcr_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/FLETCHCR.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/FLETCHCR.SIF",
   :notes => raw"""
 The chained Rosenbrock function as given by Fletcher.
 

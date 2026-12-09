@@ -17,7 +17,7 @@ brownal_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BROWNAL.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BROWNAL.SIF",
   :notes => raw"""
 The Brown almost linear problem in variable dimension.  This is a nonlinear
 least-squares problems with n groups.

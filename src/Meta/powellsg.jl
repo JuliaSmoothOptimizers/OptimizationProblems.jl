@@ -17,7 +17,7 @@ powellsg_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/POWELLSG.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/POWELLSG.SIF",
   :notes => raw"""
 The extended Powell singular problem.
 This problem is a sum of n/4 sets of four terms, each of which is assigned its own group.

@@ -17,7 +17,7 @@ bt1_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BT1.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BT1.SIF",
   :notes => raw"""
 classification QQR2-AN-2-1
 

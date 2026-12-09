@@ -17,7 +17,7 @@ nondia_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/NONDIA.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/NONDIA.SIF",
   :notes => raw"""
 The Shanno nondiagonal extension of Rosenbrock function.
 

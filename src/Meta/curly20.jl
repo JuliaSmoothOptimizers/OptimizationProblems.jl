@@ -17,7 +17,7 @@ curly20_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CURLY20.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CURLY20.SIF",
   :notes => raw"""
 A banded function with semi-bandwidth b and
 negative curvature near the starting point.

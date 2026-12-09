@@ -17,7 +17,7 @@ polygon_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/POLYGON.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/POLYGON.SIF",
   :notes => raw"""
 Find the polygon of maximal area, among polygons with nv sides and diameter d <= 1
 

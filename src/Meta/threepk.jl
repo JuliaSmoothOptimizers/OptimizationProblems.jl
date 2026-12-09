@@ -17,7 +17,7 @@ threepk_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/3PK.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/3PK.SIF",
   :notes => raw"""
 A problem arising in the estimation of structured O/D matrix
 """,

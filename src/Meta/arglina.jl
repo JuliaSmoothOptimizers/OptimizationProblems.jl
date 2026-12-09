@@ -17,7 +17,7 @@ arglina_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://doi.org/10.1145/355934.355936, https://bitbucket.org/optrove/sif/src/master/ARGLINA.SIF",
+  :url => "https://doi.org/10.1145/355934.355936, https://github.com/ralna/SIF/blob/master/ARGLINA.SIF",
   :notes => raw"""
 Linear function - full rank
 

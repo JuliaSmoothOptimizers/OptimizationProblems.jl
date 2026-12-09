@@ -17,7 +17,7 @@ chwirut1_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CHWIRUT1.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CHWIRUT1.SIF",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/chwirut1.dat
 

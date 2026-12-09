@@ -17,7 +17,7 @@ engval1_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/ENGVAL1.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/ENGVAL1.SIF",
   :notes => raw"""
 The ENGVAL1 problem.
 This problem is a sum of 2n-2 groups, n-1 of which contain 2 nonlinear

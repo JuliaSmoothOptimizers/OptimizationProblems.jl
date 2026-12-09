@@ -17,7 +17,7 @@ hs47_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/HS47.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/HS47.SIF",
   :notes => raw"""
 Hock and Schittkowski problem number 47.
 

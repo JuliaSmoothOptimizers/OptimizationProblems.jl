@@ -17,7 +17,7 @@ vardim_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/VARDIM.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/VARDIM.SIF",
   :notes => raw"""
 Variable dimension problem.
    This problem is a sum of n+2 least-squares groups, the first n of

@@ -17,7 +17,7 @@ dqrtic_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://bitbucket.org/optrove/sif/src/master/DQRTIC.SIF",
+  :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://github.com/ralna/SIF/blob/master/DQRTIC.SIF",
   :notes => raw"""
 Variable dimension diagonal quartic problem.
 

@@ -17,7 +17,7 @@ sparsqur_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/SPARSQUR.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/SPARSQUR.SIF",
   :notes => raw"""
 A sparse quartic problem
 

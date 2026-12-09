@@ -17,7 +17,7 @@ gaussian_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/GAUSSIAN.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/GAUSSIAN.SIF",
   :notes => raw"""
 More''s gaussian problem in 3 variables. This is a nonlinear least-squares
 version of problem ARGAUSS.

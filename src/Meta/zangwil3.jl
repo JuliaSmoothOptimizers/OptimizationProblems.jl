@@ -17,7 +17,7 @@ zangwil3_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/ZANGWIL3.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/ZANGWIL3.SIF",
   :notes => raw"""
 Zangwill's problem in 3 variables.
 

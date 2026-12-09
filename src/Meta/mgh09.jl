@@ -17,7 +17,7 @@ mgh09_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/MGH09.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/MGH09.SIF",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/mgh09.dat
 

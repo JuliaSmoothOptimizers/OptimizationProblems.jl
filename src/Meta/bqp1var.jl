@@ -17,7 +17,7 @@ bqp1var_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BQP1VAR.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BQP1VAR.SIF",
   :notes => raw"""
 classification QBR2-AN-1-0
 """,

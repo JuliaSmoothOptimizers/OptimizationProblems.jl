@@ -17,7 +17,7 @@ penalty1_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/PENALTY1.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/PENALTY1.SIF",
   :notes => raw"""
 A penalty function arising from
 min{ sum_1^n(x_i-1)^2 subject to sum_1^n x_i^2 = 1/4}.

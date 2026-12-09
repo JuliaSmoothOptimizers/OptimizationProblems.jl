@@ -17,7 +17,7 @@ spmsrtls_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/SPMSRTLS.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/SPMSRTLS.SIF",
   :notes => raw"""
 Liu and Nocedal tridiagonal matrix square root problem.
 

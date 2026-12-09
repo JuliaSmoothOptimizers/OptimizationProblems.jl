@@ -17,7 +17,7 @@ rat43_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/RAT43.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/RAT43.SIF",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/rat43.dat
 

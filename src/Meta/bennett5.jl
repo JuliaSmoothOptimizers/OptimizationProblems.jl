@@ -17,7 +17,7 @@ bennett5_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BENNETT5.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BENNETT5.SIF",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/bennett5.dat
 

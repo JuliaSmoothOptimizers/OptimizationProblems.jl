@@ -17,7 +17,7 @@ osborne2_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/OSBORNE2.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/OSBORNE2.SIF",
   :notes => raw"""
 Osborne second problem in 11 variables. This is a nonlinear equation version
 of problem OSBORNEB.

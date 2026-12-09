@@ -17,7 +17,7 @@ glider_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :jump,
-  :url => "https://bitbucket.org/optrove/sif/src/master/GLIDER.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/GLIDER.SIF",
   :notes => raw"""
 Hang Glider Problem
 Trapezoidal formulation

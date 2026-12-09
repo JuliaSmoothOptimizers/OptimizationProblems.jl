@@ -17,7 +17,7 @@ dixon3dq_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/DIXON3DQ.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/DIXON3DQ.SIF",
   :notes => raw"""
 Dixon's tridiagonal quadratic.
 

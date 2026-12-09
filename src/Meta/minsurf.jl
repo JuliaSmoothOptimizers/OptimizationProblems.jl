@@ -17,7 +17,7 @@ minsurf_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :jump,
-  :url => "https://bitbucket.org/optrove/sif/src/master/MINSURF.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/MINSURF.SIF",
   :notes => raw"""
 Minimal surface with obstacle problem
 

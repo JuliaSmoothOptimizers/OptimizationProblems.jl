@@ -17,7 +17,7 @@ clnlbeam_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://onlinelibrary.wiley.com/doi/abs/10.1002/oca.4660120103, https://bitbucket.org/optrove/sif/src/master/CLNLBEAM.SIF",
+  :url => "https://onlinelibrary.wiley.com/doi/abs/10.1002/oca.4660120103, https://github.com/ralna/SIF/blob/master/CLNLBEAM.SIF",
   :notes => raw"""
 The clnlbeam problem
 https://jump.dev/JuMP.jl/stable/tutorials/nonlinear/clnlbeam/

@@ -17,7 +17,7 @@ liarwhd_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/LIARWHD.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/LIARWHD.SIF",
   :notes => raw"""
 G. Li,
 "The secant/finite difference algorithm for solving sparse

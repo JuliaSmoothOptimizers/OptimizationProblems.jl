@@ -17,7 +17,7 @@ biggs5_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BIGGS5.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BIGGS5.SIF",
   :notes => raw"""
 Biggs problem in 5 variables.
 This function is a nonlinear least squares with 13 groups.  It is a

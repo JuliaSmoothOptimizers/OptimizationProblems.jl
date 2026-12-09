@@ -17,7 +17,7 @@ nelson_meta = Dict(
   :defined_everywhere => false,
   :origin => :real,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/NELSON.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/NELSON.SIF",
   :notes => raw"""
 https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/nelson.dat
 
