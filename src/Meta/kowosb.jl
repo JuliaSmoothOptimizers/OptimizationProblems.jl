@@ -17,7 +17,7 @@ kowosb_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/KOWOSB.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/KOWOSB.SIF",
   :notes => raw"""
 A problem arising in the analysis of kinetic data for an enzyme
 reaction, known under the name of Kowalik and Osborne problem

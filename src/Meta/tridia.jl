@@ -17,7 +17,7 @@ tridia_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/TRIDIA.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/TRIDIA.SIF",
   :notes => raw"""
 Shanno's TRIDIA quadratic tridiagonal problem.
 

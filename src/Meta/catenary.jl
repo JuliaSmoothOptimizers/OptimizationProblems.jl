@@ -17,7 +17,7 @@ catenary_meta = Dict(
   :defined_everywhere => missing,
   :origin => :academic,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CATENARY.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CATENARY.SIF",
   :notes => raw"""
 The classical problem of the hanging catenary.  Here the catenary consists
 of N+1 beams of length BL, with the first beam fixed at the origin and

@@ -17,7 +17,7 @@ integreq_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/INTEGREQ.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/INTEGREQ.SIF",
   :notes => raw"""
 The discrete integral problem.
 

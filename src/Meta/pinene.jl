@@ -17,7 +17,7 @@ pinene_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :jump,
-  :url => "https://bitbucket.org/optrove/sif/src/master/PINENE.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/PINENE.SIF",
   :notes => raw"""
 Isomerization of Alpha-Pinene Problem
 Collocation formulation

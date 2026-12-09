@@ -17,7 +17,7 @@ power_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/POWER.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/POWER.SIF",
   :notes => raw"""
 The Power problem by Oren.
 

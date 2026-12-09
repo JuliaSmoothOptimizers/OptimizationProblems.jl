@@ -17,7 +17,7 @@ edensch_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/EDENSCH.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/EDENSCH.SIF",
   :notes => raw"""
 The extended Dennis and Schnabel problem, as defined by Li.
 

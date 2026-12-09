@@ -17,7 +17,7 @@ penalty3_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/PENALTY3.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/PENALTY3.SIF",
   :notes => raw"""
 A penalty problem by Gill, Murray and Pitfield.
 It has a dense Hessian matrix.

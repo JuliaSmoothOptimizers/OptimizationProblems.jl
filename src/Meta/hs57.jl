@@ -17,7 +17,7 @@ hs57_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/HS57.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/HS57.SIF",
   :notes => raw"""
 classification SQR2-AN-2-1
 

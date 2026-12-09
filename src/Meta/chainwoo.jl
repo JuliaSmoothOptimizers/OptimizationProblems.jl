@@ -17,7 +17,7 @@ chainwoo_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CHAINWOO.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CHAINWOO.SIF",
   :notes => raw"""
 The chained Woods problem, a variant on Woods function
 This problem is a sum of n/2 sets of 6 terms, each of which is

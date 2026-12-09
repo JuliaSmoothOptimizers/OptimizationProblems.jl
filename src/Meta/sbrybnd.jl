@@ -17,7 +17,7 @@ sbrybnd_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/SBRYBND.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/SBRYBND.SIF",
   :notes => raw"""
 Broyden banded system of nonlinear equations, considered in the
 least square sense.

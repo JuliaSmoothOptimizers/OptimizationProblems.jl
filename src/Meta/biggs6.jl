@@ -17,7 +17,7 @@ biggs6_meta = Dict(
   :defined_everywhere => true,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BIGGS6.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BIGGS6.SIF",
   :notes => raw"""
 Biggs EXP problem in 6 variables
 

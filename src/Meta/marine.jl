@@ -17,7 +17,7 @@ marine_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/MARINE.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/MARINE.SIF",
   :notes => raw"""
 Marine Population Dynamics Problem
  Collocation formulation

@@ -17,7 +17,7 @@ cliff_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CLIFF.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CLIFF.SIF",
   :notes => raw"""
 The "cliff problem" in 2 variables
 

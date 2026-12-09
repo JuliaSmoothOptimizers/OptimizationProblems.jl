@@ -17,7 +17,7 @@ srosenbr_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/SROSENBR.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/SROSENBR.SIF",
   :notes => raw"""
 The separable extension of Rosenbrock's function.
 

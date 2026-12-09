@@ -17,7 +17,7 @@ freuroth_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://bitbucket.org/optrove/sif/src/master/FREUROTH.SIF",
+  :url => "http://www.cs.cas.cz/matonoha/download/V1081.pdf, https://github.com/ralna/SIF/blob/master/FREUROTH.SIF",
   :notes => raw"""
 The Freudentstein and Roth test problem
 

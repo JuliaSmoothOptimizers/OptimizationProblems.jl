@@ -17,7 +17,7 @@ danwood_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/danwood.dat, https://bitbucket.org/optrove/sif/src/master/DANWOOD.SIF",
+  :url => "https://www.itl.nist.gov/div898/strd/nls/data/LINKS/DATA/danwood.dat, https://github.com/ralna/SIF/blob/master/DANWOOD.SIF",
   :notes => raw"""
 NIST/ITL StRD
 Dataset Name:  DanWood           (DanWood.dat)

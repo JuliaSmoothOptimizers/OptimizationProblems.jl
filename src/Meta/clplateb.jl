@@ -17,7 +17,7 @@ clplateb_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CLPLATEB.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CLPLATEB.SIF",
   :notes => raw"""
 The clamped plate problem (Strang, Nocedal, Dax)
 The problem comes from the discretization the following problem

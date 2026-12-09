@@ -17,7 +17,7 @@ tointgss_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/TOINTGSS.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/TOINTGSS.SIF",
   :notes => raw"""
 Toint's Gaussian problem.
 

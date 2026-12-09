@@ -17,7 +17,7 @@ ncb20b_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/NCB20B.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/NCB20B.SIF",
   :notes => raw"""
 A banded problem with semi-bandwidth 20.  This problem exhibits frequent
 negative curvature in the exact Hessian.  It is a simplified version of

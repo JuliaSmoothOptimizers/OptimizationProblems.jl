@@ -17,7 +17,7 @@ aircrfta_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://www.osti.gov/biblio/6449249, https://bitbucket.org/optrove/sif/src/master/AIRCRFTA.SIF",
+  :url => "https://www.osti.gov/biblio/6449249, https://github.com/ralna/SIF/blob/master/AIRCRFTA.SIF",
   :notes => raw"""
 The aircraft stability problem by Rheinboldt, as a function
 of the elevator, aileron and rudder deflection controls.

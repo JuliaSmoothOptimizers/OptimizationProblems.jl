@@ -17,7 +17,7 @@ vibrbeam_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/VIBRBEAM.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/VIBRBEAM.SIF",
   :notes => raw"""
 A nonlinear least-squares problem arising from laser-Doppler
    measurements of a vibrating beam.  The data correspond to a simulated

@@ -17,7 +17,7 @@ alsotame_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/ALSOTAME.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/ALSOTAME.SIF",
   :notes => raw"""
 Another simple constrained  problem
 

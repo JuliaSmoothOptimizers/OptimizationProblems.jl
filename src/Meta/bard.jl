@@ -17,7 +17,7 @@ bard_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BARD.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BARD.SIF",
   :notes => raw"""
 Bard problem in 3 variables.
 This function is a nonlinear least squares with 15 groups.

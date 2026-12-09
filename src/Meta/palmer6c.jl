@@ -17,7 +17,7 @@ palmer6c_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/PALMER6C.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/PALMER6C.SIF",
   :notes => raw"""
 A linear least squares problem arising from chemical kinetics.
 

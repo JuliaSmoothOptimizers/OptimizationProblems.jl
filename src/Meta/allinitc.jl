@@ -17,7 +17,7 @@ allinitc_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/ALLINITC.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/ALLINITC.SIF",
   :notes => raw"""
 A problem with "all in it". Intended to verify that changes
 to LANCELOT are safe.

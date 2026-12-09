@@ -17,7 +17,7 @@ avion2_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/AVION2.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/AVION2.SIF",
   :notes => raw"""
 Dassault France avion (airplane design) problem
 

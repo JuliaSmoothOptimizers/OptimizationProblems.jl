@@ -17,7 +17,7 @@ rocket_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :jump,
-  :url => "https://bitbucket.org/optrove/sif/src/master/ROCKET.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/ROCKET.SIF",
   :notes => raw"""
 Goddard Rocket Problem
 Trapezoidal formulation

@@ -17,7 +17,7 @@ hs56_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/HS56.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/HS56.SIF",
   :notes => raw"""
         classification OOR2-AN-7-4
 

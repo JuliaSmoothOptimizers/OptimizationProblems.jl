@@ -17,7 +17,7 @@ booth_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BOOTH.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BOOTH.SIF",
   :notes => raw"""
 SIF input: Ph. Toint, Dec 1989.
 

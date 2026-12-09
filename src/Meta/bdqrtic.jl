@@ -17,7 +17,7 @@ bdqrtic_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/BDQRTIC.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/BDQRTIC.SIF",
   :notes => raw"""
 This problem is quartic and has a banded Hessian with bandwidth = 9
 

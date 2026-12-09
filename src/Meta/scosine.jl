@@ -17,7 +17,7 @@ scosine_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/SCOSINE.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/SCOSINE.SIF",
   :notes => raw"""
 Another function with nontrivial groups and
 repetitious elements.

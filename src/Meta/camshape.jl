@@ -17,7 +17,7 @@ camshape_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CAMSHAPE.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CAMSHAPE.SIF",
   :notes => raw"""
 Maximize the area of the valve opening for one rotation of a convex cam 
 with constraints on the curvature and on the radius of the cam

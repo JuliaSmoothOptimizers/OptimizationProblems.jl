@@ -17,7 +17,7 @@ genrose_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/GENROSE.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/GENROSE.SIF",
   :notes => raw"""
 Generalized Rosenbrock function.
 

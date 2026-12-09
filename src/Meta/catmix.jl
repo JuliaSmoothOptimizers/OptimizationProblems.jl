@@ -17,7 +17,7 @@ catmix_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :jump,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CATMIX.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CATMIX.SIF",
   :notes => raw"""
 Catalyst Mixing Problem
 Collocation formulation

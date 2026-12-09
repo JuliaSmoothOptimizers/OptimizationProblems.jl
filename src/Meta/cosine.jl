@@ -17,7 +17,7 @@ cosine_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/COSINE.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/COSINE.SIF",
   :notes => raw"""
 The cosine function.
 

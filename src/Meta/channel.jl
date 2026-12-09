@@ -17,7 +17,7 @@ channel_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CHANNEL.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CHANNEL.SIF",
   :notes => raw"""
 Flow in a Channel
 

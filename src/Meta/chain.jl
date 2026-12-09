@@ -17,7 +17,7 @@ chain_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/CHAIN.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/CHAIN.SIF",
   :notes => raw"""
 Hanging Chain
 

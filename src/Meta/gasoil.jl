@@ -17,7 +17,7 @@ gasoil_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :jump,
-  :url => "https://bitbucket.org/optrove/sif/src/master/GASOIL.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/GASOIL.SIF",
   :notes => raw"""
 Catalytic Cracking of Gas Oil Problem
 Collocation formulation

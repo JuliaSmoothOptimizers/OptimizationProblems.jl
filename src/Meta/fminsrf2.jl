@@ -17,7 +17,7 @@ fminsrf2_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/FMINSRF2.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/FMINSRF2.SIF",
   :notes => raw"""
 The free boundary minimum surface problem.
 The problem comes from the discretization of the minimum surface

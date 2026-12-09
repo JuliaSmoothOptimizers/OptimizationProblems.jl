@@ -17,7 +17,7 @@ watson_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/WATSON.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/WATSON.SIF",
   :notes => raw"""
 Watson problem in variable dimension ( 2 <= n <= 31 ).
 This function is a nonlinear least squares with 31 groups.

@@ -17,7 +17,7 @@ elec_meta = Dict(
   :defined_everywhere => missing,
   :origin => :unknown,
   :implementation => :both,
-  :url => "https://bitbucket.org/optrove/sif/src/master/ELEC.SIF",
+  :url => "https://github.com/ralna/SIF/blob/master/ELEC.SIF",
   :notes => raw"""
 Given np electrons, find the equilibrium state distribution of minimal
 Columb potential of the electrons positioned on a conducting sphere
