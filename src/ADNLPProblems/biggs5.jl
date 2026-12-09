@@ -40,8 +40,9 @@ function biggs5(
   z = [i // 10 for i = 1:m]
   y = T[exp(-zi) - 5 * exp(-10 * zi) + 3 * exp(-4 * zi) for zi in z]
   function F!(r, x; m = m, z = z, y = y)
+    sq2 = sqrt(T(2))
     for i = 1:m
-      r[i] = x[3] * exp(-x[1] * z[i]) - x[4] * exp(-x[2] * z[i]) + x[6] * exp(-x[5] * z[i]) - y[i]
+      r[i] = sq2 * (x[3] * exp(-x[1] * z[i]) - x[4] * exp(-x[2] * z[i]) + x[6] * exp(-x[5] * z[i]) - y[i])
     end
     return r
   end
