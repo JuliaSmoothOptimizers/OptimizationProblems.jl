@@ -38,10 +38,8 @@ end
   ncon = nlp.meta.nnln
   @test ncon > 0
   cx = similar(x, ncon)
-  if VERSION ≥ v"1.7"
-    @allocated cons_nln!(nlp, x, cx)
-    @test (@allocated cons_nln!(nlp, x, cx)) == 0
-  end
+  @allocated cons_nln!(nlp, x, cx)
+  @test (@allocated cons_nln!(nlp, x, cx)) == 0
   m = getfield(OptimizationProblems, Symbol(:get_, prob, :_nnln))()
   @test ncon == m
 end
