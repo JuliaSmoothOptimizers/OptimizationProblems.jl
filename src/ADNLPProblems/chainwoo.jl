@@ -10,14 +10,14 @@ function chainwoo(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, k
   n = 4 * max(1, div(n, 4))
   @adjust_nvar_warn("chainwoo", n_org, n)
   function f(x; n = length(x))
-    return 1 + sum(
+    return (1 + sum(
       100 * (x[2 * i] - x[2 * i - 1]^2)^2 +
       (1 - x[2 * i - 1])^2 +
       90 * (x[2 * i + 2] - x[2 * i + 1]^2)^2 +
       (1 - x[2 * i + 1])^2 +
       10 * (x[2 * i] + x[2 * i + 2] - 2)^2 +
       1 // 10 * (x[2 * i] - x[2 * i + 2])^2 for i = 1:(div(n, 2) - 1)
-    )
+    )) / 2
   end
   x0 = vcat([-3, -1, -3, -1], -2 * ones(T, n - 4))
   return ADNLPModels.ADNLPModel(f, x0, name = "chainwoo"; kwargs...)

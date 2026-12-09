@@ -104,7 +104,7 @@ function avion2(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, kwa
     x[47],
     x[48],
     x[49]
-    return (SK - (1 // 100) * PK * SR)^2 +
+    return ((SK - (1 // 100) * PK * SR)^2 +
            (CA - (SS - SO - CB * LF) / (LF^2))^2 +
            (-2 * AM + SO + SS + (1 // 100) * EF / LF)^2 +
            (AM - (25 // 1000) * SO * CB^2 / CA)^2 +
@@ -126,7 +126,7 @@ function avion2(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, kwa
              SX *
              (15 + (15 // 100) * SX) *
              (8 + (MC * LX / (50 * SR * EL))^(3 // 2))
-           )^2
+           )^2) / 2
   end
   x0 = T[
     2.7452e+01,

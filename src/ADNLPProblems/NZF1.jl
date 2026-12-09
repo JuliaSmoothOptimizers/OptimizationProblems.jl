@@ -12,7 +12,7 @@ function NZF1(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, kwarg
   @adjust_nvar_warn("NZF1", n_org, n)
   l = div(n, 13)
   function f(x; l = l)
-    return sum(
+    return (sum(
       (3 * x[i] - 60 + 1 // 10 * (x[i + 1] - x[i + 2])^2)^2 +
       (
         x[i + 1]^2 +
@@ -24,7 +24,7 @@ function NZF1(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, kwarg
       (x[i + 6] + x[i + 7] - x[i + 8]^2 + x[i + 10])^2 +
       (log(1 + x[i + 10]^2) + x[i + 11] - 5 * x[i + 12] + 20)^2 +
       (x[i + 4] + x[i + 5] + x[i + 5] * x[i + 9] + 10 * x[i + 9] - 50)^2 for i = 1:l
-    ) + sum((x[i + 6] - x[i + 19])^2 for i = 1:(l - 1))
+    ) + sum((x[i + 6] - x[i + 19])^2 for i = 1:(l - 1))) / 2
   end
   x0 = ones(T, n)
   return ADNLPModels.ADNLPModel(f, x0, name = "NZF1"; kwargs...)

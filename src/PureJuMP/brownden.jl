@@ -19,7 +19,7 @@ function brownden(args...; n::Int = default_nvar, kwargs...)
     Min,
     sum(
       ((x[1] + t[i] * x[2] - exp(t[i]))^2 + (x[3] + x[4] * sin(t[i]) - cos(t[i]))^2)^2 for i = 1:n
-    )
+    ) / 2
   )
 
   return nlp

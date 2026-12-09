@@ -19,9 +19,10 @@ function genrose(args...; n::Int = default_nvar, kwargs...)
   @objective(
     nlp,
     Min,
-    1.0 +
-    100 * sum((x[i + 1] - x[i]^2)^2 for i = 1:(n - 1)) +
-    sum((x[i] - 1.0)^2 for i = 1:(n - 1))
+    (1.0 +
+     100 * sum((x[i + 1] - x[i]^2)^2 for i = 1:(n - 1)) +
+     sum((x[i] - 1.0)^2 for i = 1:(n - 1))
+    ) / 2
   )
 
   return nlp

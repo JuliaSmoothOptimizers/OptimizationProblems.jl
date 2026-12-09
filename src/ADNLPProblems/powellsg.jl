@@ -15,7 +15,7 @@ function powellsg(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, k
       5 * (x[j + 2] - x[j + 3])^2 +
       (x[j + 1] - 2 * x[j + 2])^4 +
       10 * (x[j] - x[j + 3])^4 for j = 1:4:n
-    )
+    ) / 2
   end
   x0 = zeros(T, n)
   x0[4 * (collect(1:div(n, 4))) .- 3] .= 3

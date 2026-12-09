@@ -13,7 +13,7 @@ function genbroydenb(; n::Int = default_nvar, kwargs...)
         1 +
         sum(x[j] * (1 + x[j]) for j = max(1, i - 5):min(n, i + 1) if j != i),
       )^p for i = 1:n
-    )
+    ) / 2
   )
   return nlp
 end

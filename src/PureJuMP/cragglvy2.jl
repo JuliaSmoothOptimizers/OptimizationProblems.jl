@@ -20,7 +20,7 @@ function cragglvy2(args...; n::Int = default_nvar, kwargs...)
       (tan(x[2 * i + 1] - x[2 * i + 2]))^4 +
       x[2 * i - 1]^8 +
       (x[2 * i + 2] - 1)^2 for i = 1:(div(n, 2) - 1)
-    )
+    ) / 2
   )
 
   return nlp

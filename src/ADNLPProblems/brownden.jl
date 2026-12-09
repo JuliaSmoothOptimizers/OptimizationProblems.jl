@@ -16,7 +16,7 @@ function brownden(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, k
     return sum(
       ((x[1] + t[i] * x[2] - exp(tt * t[i]))^2 + (x[3] + x[4] * sin(tt * t[i]) - cos(tt * t[i]))^2)^2
       for i = 1:nequ
-    )
+    ) / 2
   end
 
   return ADNLPModels.ADNLPModel(f, x0, name = "brownden"; kwargs...)

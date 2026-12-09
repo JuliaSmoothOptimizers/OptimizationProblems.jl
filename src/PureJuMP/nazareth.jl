@@ -30,6 +30,6 @@ function nazareth(; n::Int = default_nvar, kwargs...)
 
       (n + i - sumtrig)^2
     end
-  ) for i = 1:n) / n)
+  ) for i = 1:n) / n / 2)
   return nlp
 end

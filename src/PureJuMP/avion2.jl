@@ -69,7 +69,7 @@ function avion2(; n::Int = default_nvar, kwargs...)
   @objective(
     nlp,
     Min,
-    (SK - 0.01 * PK * SR)^2 +
+    ((SK - 0.01 * PK * SR)^2 +
     (CA - (SS - SO - CB * LF) / (LF^2))^2 +
     (-2 * AM + SO + SS + 0.01 * EF / LF)^2 +
     (AM - 0.025 * SO * CB^2 / CA)^2 +
@@ -85,7 +85,7 @@ function avion2(; n::Int = default_nvar, kwargs...)
     (SO - 0.785 * DE^2 * PT)^2 +
     (SS - 0.785 * DS^2 * PT)^2 +
     (CB - 2 * (VN - CA * LF^3) / (LF^2 * (3 - SO * LF)))^2 +
-    (IMPVOIL - 1.15 * SX * (15 + 0.15 * SX) * (8 + (MC * LX / (50 * SR * EL))^1.5))^2
+    (IMPVOIL - 1.15 * SX * (15 + 0.15 * SX) * (8 + (MC * LX / (50 * SR * EL))^1.5))^2) / 2
   )
   @constraint(nlp, cons1, SD - 0.13 * SR == 0)
   @constraint(nlp, cons2, SX - 0.7 * SR == 0)

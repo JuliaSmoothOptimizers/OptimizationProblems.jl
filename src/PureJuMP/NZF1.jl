@@ -15,7 +15,7 @@ function NZF1(args...; n::Int = default_nvar, kwargs...)
   @objective(
     nlp,
     Min,
-    sum(
+    (sum(
       (3 * x[i] - 60 + 1 / 10 * (x[i + 1] - x[i + 2])^2)^2 +
       (
         x[i + 1]^2 +
@@ -27,7 +27,7 @@ function NZF1(args...; n::Int = default_nvar, kwargs...)
       (x[i + 6] + x[i + 7] - x[i + 8]^2 + x[i + 10])^2 +
       (log(1 + x[i + 10]^2) + x[i + 11] - 5 * x[i + 12] + 20)^2 +
       (x[i + 4] + x[i + 5] + x[i + 5] * x[i + 9] + 10 * x[i + 9] - 50)^2 for i = 1:l
-    ) + sum((x[i + 6] - x[i + 19])^2 for i = 1:(l - 1))
+    ) + sum((x[i + 6] - x[i + 19])^2 for i = 1:(l - 1))) / 2
   )
 
   return nlp

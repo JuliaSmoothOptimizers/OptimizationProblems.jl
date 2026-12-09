@@ -22,7 +22,7 @@ function powellsg(args...; n::Int = default_nvar, kwargs...)
       5.0 * (x[j + 2] - x[j + 3])^2 +
       (x[j + 1] - 2.0 * x[j + 2])^4 +
       10.0 * (x[j] - x[j + 3])^4 for j = 1:4:n
-    )
+    ) / 2
   )
 
   return nlp
