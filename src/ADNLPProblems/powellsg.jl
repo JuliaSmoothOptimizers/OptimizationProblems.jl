@@ -10,7 +10,7 @@ function powellsg(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, k
   n = 4 * max(1, div(n, 4))
   @adjust_nvar_warn("powellsg", n_org, n)
   function f(x; n = length(x))
-    return sum(
+    return 1 // 2 * sum(
       (x[j] + 10 * x[j + 1])^2 +
       5 * (x[j + 2] - x[j + 3])^2 +
       (x[j + 1] - 2 * x[j + 2])^4 +

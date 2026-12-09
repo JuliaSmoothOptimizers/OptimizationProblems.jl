@@ -95,7 +95,7 @@ If your problem is a nonlinear least squares (NLS), please follow these guidelin
 * Set the `:objtype` entry in the meta file to `:least_squares`.
 * Add a getter for the number of NLS equations, named `get_problemname_nls_nequ`.
 * Support the `use_nls=true/false` keyword to allow both `ADNLPModel` and `ADNLSModel` instantiation from the same problem.
-* Instantiate both `ADNLPModel` and `ADNLSModel`, ensure `residual!(nls, x, Fx)` is allocation-free, and check that objectives agree (or differ by a factor of 2 for LS).
+* Instantiate both `ADNLPModel` and `ADNLSModel`, ensure `residual!(nls, x, Fx)` is allocation-free, and check that both return the same objective value. The NLS objective is `½‖F(x)‖²`, so the NLP objective must include the factor `1/2`.
 * In the `PureJuMP` file, clearly document that the problem is a nonlinear least squares (NLS) problem and explain how users can construct both the standard and NLS variants.
 * Explicitly state that the NLS variant can be accessed by passing the keyword argument `use_nls=true` when constructing the problem.
 * Make sure this information is also reflected in the meta file, so users and tools can easily discover the NLS capability.
@@ -140,4 +140,4 @@ See existing NLS problems (e.g., [`lanczos1`](https://github.com/JuliaSmoothOpti
 **Least-Squares & In-Place APIs**
 - [ ] If least squares, ADNLP constructor supports `use_nls=true/false` for both ADNLPModel and ADNLSModel.
 - [ ] In-place nonlinear constraint evaluations (`cons_nln!(nlp, x, cx)`) and least squares residuals (`residual!`) are allocation-free.
-- [ ] For least squares problems, objectives for NLP and NLS must agree (or differ by a factor of 2, as appropriate).
+- [ ] For least squares problems, the NLP and NLS objectives agree: both are `½‖F(x)‖²`.

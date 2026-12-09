@@ -20,7 +20,7 @@ function genbroydentri(
       s += abs((3 - 2 * x[i]) * x[i] - x[i - 1] - x[i + 1] + 1)^p
     end
     s += abs((3 - 2 * x[n]) * x[n] - x[n - 1] - xn1 + 1)^p
-    return s
+    return s / 2
   end
   x0 = fill(-one(T), n)
   return ADNLPModels.ADNLPModel(f, x0, name = "genbroydentri"; kwargs...)

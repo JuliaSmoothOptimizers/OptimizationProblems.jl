@@ -24,7 +24,7 @@ function genbroydenb(
       end
       s += abs(diag + neigh)^p
     end
-    return s
+    return s / 2
   end
   x0 = fill(-one(T), n)
   return ADNLPModels.ADNLPModel(f, x0, name = "genbroydenb", minimize = true; kwargs...)
