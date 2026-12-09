@@ -55,6 +55,7 @@ const cols_names = [
   :origin_notes
   :reference
   :lib
+  :solution
 ]
 
 const types = [
@@ -81,7 +82,11 @@ const types = [
   String
   String
   String
+  Union{Vector{Float64}, Missing}
 ]
+
+# Columns that a problem's metadata may omit, with the value used when it does
+const optional_cols = Dict(:solution => missing)
 
 """
 OptimizationProblems.meta
@@ -114,11 +119,14 @@ The following keys are valid:
   - `origin_notes::String`: any additional notes about the origin of the problem
   - `reference::String`: reference to the problem in bibtex format
   - `lib::String`: comma-separated list of external test-set memberships in `"Collection:ID"` format (e.g. `"CUTEst:HS1, HS:1"`); empty string if none known
+  - `solution::Union{Vector{Float64}, Missing}`: a published feasible point, for the default problem size, at which the objective equals the best known value (`best_known_upper_bound` when minimizing, `best_known_lower_bound` when maximizing); optional, `missing` if omitted
 """
 const meta = DataFrame(cols_names .=> [Array{T}(undef, number_of_problems) for T in types])
 
 for name in cols_names, i = 1:number_of_problems
-  meta[!, name][i] = eval(Meta.parse("$(split(files[i], ".")[1])_meta"))[name]
+  problem_meta = eval(Meta.parse("$(split(files[i], ".")[1])_meta"))
+  meta[!, name][i] =
+    haskey(optional_cols, name) ? get(problem_meta, name, optional_cols[name]) : problem_meta[name]
 end
 
 include("utils.jl")
