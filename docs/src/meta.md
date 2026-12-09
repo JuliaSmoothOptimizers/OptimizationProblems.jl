@@ -81,6 +81,7 @@ nls_problems = OptimizationProblems.meta[OptimizationProblems.meta.objtype .== :
 The `:lib` column records membership in named optimization test-set collections.
 Each entry is a comma-separated list of `"Collection:ID"` pairs; an empty string
 means the problem has no known test-set membership.
+Membership does not mean that the objective values agree with that collection's: in particular, all least-squares problems here use ½‖F(x)‖², while many collections, CUTEst among them, may use ‖F(x)‖² for some or all NLS problems.
 
 ```@example 1
 OptimizationProblems.hs1_meta[:lib]  # "CUTEst:HS1, HS:1"

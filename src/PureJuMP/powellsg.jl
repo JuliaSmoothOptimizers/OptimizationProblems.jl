@@ -17,7 +17,7 @@ function powellsg(args...; n::Int = default_nvar, kwargs...)
   @objective(
     nlp,
     Min,
-    sum(
+    0.5 * sum(
       (x[j] + 10.0 * x[j + 1])^2 +
       5.0 * (x[j + 2] - x[j + 3])^2 +
       (x[j + 1] - 2.0 * x[j + 2])^4 +

@@ -104,29 +104,28 @@ function avion2(::Val{:nlp}; n::Int = default_nvar, type::Type{T} = Float64, kwa
     x[47],
     x[48],
     x[49]
-    return (SK - (1 // 100) * PK * SR)^2 +
-           (CA - (SS - SO - CB * LF) / (LF^2))^2 +
-           (-2 * AM + SO + SS + (1 // 100) * EF / LF)^2 +
-           (AM - (25 // 1000) * SO * CB^2 / CA)^2 +
-           (IMPDER - (275 // 10) * SD - (13 // 10) * SD^2)^2 +
-           (IMPK - 70 * SK + (86 // 10) * SK^2)^2 +
-           (QI - 1000 + MV^2 / 24000)^2 +
-           (1000 * PT - MD * PD)^2 +
-           (VN + VS + QF / 790 + 2 - MZ / CR + DV * PT)^2 +
-           (IMPMOT - 1000 * PT / (PM + 20) - 12 * sqrt(PT))^2 +
-           (ST - (125 // 100) * SR * NM)^2 +
-           (SR - MD / MS)^2 +
-           (QV - (24 // 10) * SX * sqrt(SX) * EL / sqrt(LX))^2 +
-           (SO - (785 // 1000) * DE^2 * PT)^2 +
-           (SS - (785 // 1000) * DS^2 * PT)^2 +
-           (CB - 2 * (VN - CA * LF^3) / (LF^2 * (3 - SO * LF)))^2 +
-           (
-             IMPVOIL -
-             (115 // 100) *
-             SX *
-             (15 + (15 // 100) * SX) *
-             (8 + (MC * LX / (50 * SR * EL))^(3 // 2))
-           )^2
+    return 1 // 2 * (
+      (SK - (1 // 100) * PK * SR)^2 +
+      (CA - (SS - SO - CB * LF) / (LF^2))^2 +
+      (-2 * AM + SO + SS + (1 // 100) * EF / LF)^2 +
+      (AM - (25 // 1000) * SO * CB^2 / CA)^2 +
+      (IMPDER - (275 // 10) * SD - (13 // 10) * SD^2)^2 +
+      (IMPK - 70 * SK + (86 // 10) * SK^2)^2 +
+      (QI - 1000 + MV^2 / 24000)^2 +
+      (1000 * PT - MD * PD)^2 +
+      (VN + VS + QF / 790 + 2 - MZ / CR + DV * PT)^2 +
+      (IMPMOT - 1000 * PT / (PM + 20) - 12 * sqrt(PT))^2 +
+      (ST - (125 // 100) * SR * NM)^2 +
+      (SR - MD / MS)^2 +
+      (QV - (24 // 10) * SX * sqrt(SX) * EL / sqrt(LX))^2 +
+      (SO - (785 // 1000) * DE^2 * PT)^2 +
+      (SS - (785 // 1000) * DS^2 * PT)^2 +
+      (CB - 2 * (VN - CA * LF^3) / (LF^2 * (3 - SO * LF)))^2 +
+      (
+        IMPVOIL -
+        (115 // 100) * SX * (15 + (15 // 100) * SX) * (8 + (MC * LX / (50 * SR * EL))^(3 // 2))
+      )^2
+    )
   end
   x0 = T[
     2.7452e+01,

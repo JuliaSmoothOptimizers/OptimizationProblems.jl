@@ -69,23 +69,25 @@ function avion2(; n::Int = default_nvar, kwargs...)
   @objective(
     nlp,
     Min,
-    (SK - 0.01 * PK * SR)^2 +
-    (CA - (SS - SO - CB * LF) / (LF^2))^2 +
-    (-2 * AM + SO + SS + 0.01 * EF / LF)^2 +
-    (AM - 0.025 * SO * CB^2 / CA)^2 +
-    (IMPDER - 27.5 * SD - 1.3 * SD^2)^2 +
-    (IMPK - 70 * SK + 8.6 * SK^2)^2 +
-    (QI - 1000 + MV^2 / 24000)^2 +
-    (1000 * PT - MD * PD)^2 +
-    (VN + VS + QF / 790 + 2 - MZ / CR + DV * PT)^2 +
-    (IMPMOT - 1000 * PT / (PM + 20) - 12 * sqrt(PT))^2 +
-    (ST - 1.25 * SR * NM)^2 +
-    (SR - MD / MS)^2 +
-    (QV - 2.4 * SX * sqrt(SX) * EL / sqrt(LX))^2 +
-    (SO - 0.785 * DE^2 * PT)^2 +
-    (SS - 0.785 * DS^2 * PT)^2 +
-    (CB - 2 * (VN - CA * LF^3) / (LF^2 * (3 - SO * LF)))^2 +
-    (IMPVOIL - 1.15 * SX * (15 + 0.15 * SX) * (8 + (MC * LX / (50 * SR * EL))^1.5))^2
+    0.5 * (
+      (SK - 0.01 * PK * SR)^2 +
+      (CA - (SS - SO - CB * LF) / (LF^2))^2 +
+      (-2 * AM + SO + SS + 0.01 * EF / LF)^2 +
+      (AM - 0.025 * SO * CB^2 / CA)^2 +
+      (IMPDER - 27.5 * SD - 1.3 * SD^2)^2 +
+      (IMPK - 70 * SK + 8.6 * SK^2)^2 +
+      (QI - 1000 + MV^2 / 24000)^2 +
+      (1000 * PT - MD * PD)^2 +
+      (VN + VS + QF / 790 + 2 - MZ / CR + DV * PT)^2 +
+      (IMPMOT - 1000 * PT / (PM + 20) - 12 * sqrt(PT))^2 +
+      (ST - 1.25 * SR * NM)^2 +
+      (SR - MD / MS)^2 +
+      (QV - 2.4 * SX * sqrt(SX) * EL / sqrt(LX))^2 +
+      (SO - 0.785 * DE^2 * PT)^2 +
+      (SS - 0.785 * DS^2 * PT)^2 +
+      (CB - 2 * (VN - CA * LF^3) / (LF^2 * (3 - SO * LF)))^2 +
+      (IMPVOIL - 1.15 * SX * (15 + 0.15 * SX) * (8 + (MC * LX / (50 * SR * EL))^1.5))^2
+    )
   )
   @constraint(nlp, cons1, SD - 0.13 * SR == 0)
   @constraint(nlp, cons2, SX - 0.7 * SR == 0)

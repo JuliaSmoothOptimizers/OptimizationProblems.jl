@@ -7,7 +7,7 @@ function genbroydenb(; n::Int = default_nvar, kwargs...)
   @objective(
     nlp,
     Min,
-    sum(
+    0.5 * sum(
       abs(
         (2 + 5 * x[i]^2) * x[i] +
         1 +

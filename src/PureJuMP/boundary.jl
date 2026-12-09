@@ -8,7 +8,7 @@ function boundary(; n::Int = default_nvar, kwargs...)
   @objective(
     model,
     Min,
-    sum(
+    0.5 * sum(
       (
         2 * x[i] - (i == 1 ? 0 : x[i - 1]) - (i == n ? 0 : x[i + 1]) +
         (h^2 / 2) * (x[i] + i * h + 1)^3

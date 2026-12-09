@@ -21,7 +21,7 @@ biggs6_meta = Dict(
   :notes => raw"""
 Biggs EXP problem in 6 variables
 
-The objective is the sum of squares of the m residuals (m = 13 by default)
+The objective is one half of the sum of squares of the m residuals (m = 13 by default)
 
   r_i(x) = x3 exp(-t_i x1) - x4 exp(-t_i x2) + x6 exp(-t_i x5) - y_i,
   t_i = i / 10,   y_i = exp(-t_i) - 5 exp(-10 t_i) + 3 exp(-4 t_i).
