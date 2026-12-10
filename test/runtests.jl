@@ -34,7 +34,10 @@ selected_problems = let
   else
     unknown = setdiff(Symbol.(ARGS), list_problems)
     isempty(unknown) || @warn "ignoring arguments that are not problems: $(join(unknown, ", "))"
-    intersect(list_problems, Symbol.(ARGS))
+    selected = intersect(list_problems, Symbol.(ARGS))
+    # Do not report a successful run if no problem is tested, e.g., because of a typo.
+    isempty(selected) && error("none of the arguments is a problem: $(join(ARGS, ", "))")
+    selected
   end
 end
 @info "Testing $(length(selected_problems)) problems"
