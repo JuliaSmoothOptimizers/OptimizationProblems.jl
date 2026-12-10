@@ -6,8 +6,59 @@ on:
   pull_request:
     types: [opened, synchronize, reopened]
 jobs:
+  # A pull request that only modifies problem files only tests those problems,
+  # and one that only modifies documentation runs no tests.
+  # Any other change, and every push to main, tests all problems.
+  changes:
+    name: List problems to test
+    runs-on: ubuntu-latest
+    outputs:
+      problems: ${{ steps.problems.outputs.problems }}
+      skip: ${{ steps.problems.outputs.skip }}
+    steps:
+      # On pull requests, HEAD is the merge of the PR into the current base branch;
+      # its first parent is needed to list the files modified by the PR.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: List problems to test
+        id: problems
+        if: github.event_name == 'pull_request'
+        run: |
+          # A problem file is a .jl file in a problem directory, other than a module loader.
+          problem_re='^src/(ADNLPProblems|PureJuMP|Meta)/[^/]+\.jl$'
+          loader_re='^src/(ADNLPProblems/ADNLPProblems|PureJuMP/PureJuMP)\.jl$'
+          # Documentation does not affect the tests.
+          docs_re='^docs/|\.md$'
+          # Renamed files are listed as deleted and added.
+          files=$(git diff --name-only --no-renames --diff-filter=d HEAD^1 HEAD | grep -vE "$docs_re" || true)
+          deleted=$(git diff --name-only --no-renames --diff-filter=D HEAD^1 HEAD | grep -vE "$docs_re" || true)
+          if [ -z "$files$deleted" ]; then
+            echo "Only documentation was modified: no tests to run"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+            exit 0
+          fi
+          # Changing any other file, a module loader, or deleting a file may affect all problems.
+          others=$( (echo "$files" | grep -vE "$problem_re"; echo "$files" | grep -E "$loader_re"; echo "$deleted") | xargs)
+          if [ -n "$others" ]; then
+            echo "Testing all problems because of: $others"
+            exit 0
+          fi
+          # A file may define several problems, e.g., triangle.jl or dixmaane.jl.
+          names=$(for f in $files; do
+                    basename "$f" .jl
+                    case "$f" in
+                      src/Meta/*) ;;
+                      *) grep -h '^export' "$f" | sed 's/^export//' | tr ',' ' ' ;;
+                    esac
+                  done | xargs -n1 | sort -u | xargs)
+          # An empty list would test all problems.
+          echo "Problems to test: ${names:-all}"
+          echo "problems=$names" >> "$GITHUB_OUTPUT"
   test:
     name: Julia ${{ matrix.version }} - ${{ matrix.os }} - ${{ matrix.arch }} - ${{ github.event_name }}
+    needs: changes
+    if: needs.changes.outputs.skip != 'true'
     runs-on: ${{ matrix.os }}
     continue-on-error: ${{ matrix.allow_failure }}
     strategy:
@@ -52,10 +103,13 @@ jobs:
             ${{ runner.os }}-
       - uses: julia-actions/julia-buildpkg@v1
       - uses: julia-actions/julia-runtest@v1
+        with:
+          test_args: ${{ needs.changes.outputs.problems }}
+      # Coverage is only meaningful when all problems are tested.
       - uses: julia-actions/julia-processcoverage@v1
-        if: ${{ matrix.version == '1' && matrix.os == 'ubuntu-latest' && matrix.arch == 'x64' }}
+        if: ${{ matrix.version == '1' && matrix.os == 'ubuntu-latest' && matrix.arch == 'x64' && needs.changes.outputs.problems == '' }}
       - uses: codecov/codecov-action@v4
-        if: ${{ matrix.version == '1' && matrix.os == 'ubuntu-latest' && matrix.arch == 'x64' }}
+        if: ${{ matrix.version == '1' && matrix.os == 'ubuntu-latest' && matrix.arch == 'x64' && needs.changes.outputs.problems == '' }}
         with:
           file: lcov.info
 

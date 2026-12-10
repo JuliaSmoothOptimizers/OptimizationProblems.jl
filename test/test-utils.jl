@@ -1,7 +1,9 @@
 @everywhere const ndef = OptimizationProblems.default_nvar
 
-@test ndef == OptimizationProblems.PureJuMP.default_nvar
-@test ndef == OptimizationProblems.ADNLPProblems.default_nvar
+if test_all
+  @test ndef == OptimizationProblems.PureJuMP.default_nvar
+  @test ndef == OptimizationProblems.ADNLPProblems.default_nvar
+end
 
 @everywhere const test_nvar = Int(round(ndef / 2))
 @everywhere meta = OptimizationProblems.meta
