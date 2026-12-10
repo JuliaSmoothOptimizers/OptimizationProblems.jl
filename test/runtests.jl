@@ -5,7 +5,13 @@ addprocs(np - 1)
 
 @everywhere using NLPModels, NLPModelsJuMP, OptimizationProblems, Test
 
-@test names(ADNLPProblems) == [:ADNLPProblems]
+# The names of the problems to test may be passed as arguments, e.g.,
+#   Pkg.test("OptimizationProblems", test_args = ["arglina", "hs6"])
+# In that case, only the tests of those problems run.
+# With no arguments, all problems and all global consistency checks are tested.
+const test_all = isempty(ARGS)
+
+test_all && @test names(ADNLPProblems) == [:ADNLPProblems]
 
 @everywhere import ADNLPModels
 
@@ -17,9 +23,23 @@ end
 @everywhere const list_problems =
   setdiff(union(defined_names(ADNLPProblems), defined_names(PureJuMP)), [:PureJuMP, :ADNLPProblems])
 
-@testset "Test that all problems have a meta" begin
-  @test sort(list_problems) == sort(Symbol.(OptimizationProblems.meta[!, :name]))
+if test_all
+  @testset "Test that all problems have a meta" begin
+    @test sort(list_problems) == sort(Symbol.(OptimizationProblems.meta[!, :name]))
+  end
 end
+
+selected_problems = let
+  if test_all
+    list_problems
+  else
+    unknown = setdiff(Symbol.(ARGS), list_problems)
+    isempty(unknown) || @warn "ignoring arguments that are not problems: $(join(unknown, ", "))"
+    intersect(list_problems, Symbol.(ARGS))
+  end
+end
+@info "Testing $(length(selected_problems)) problems"
+@everywhere const problems_to_test = $selected_problems
 
 @everywhere const list_problems_not_ADNLPProblems =
   Symbol.(OptimizationProblems.meta[OptimizationProblems.meta.implementation .== :jump, :name])
@@ -30,7 +50,7 @@ end
 )
 @everywhere const list_problems_PureJuMP = setdiff(list_problems, list_problems_not_PureJuMP)
 
-include("test-defined-problems.jl")
+test_all && include("test-defined-problems.jl")
 include("test-utils.jl")
 
 @everywhere function make_nlp(prob::Symbol; kwargs...)
@@ -103,10 +123,12 @@ include("test-in-place-residual.jl")
   end
 end
 
-pmap(test_one_problem, list_problems)
+pmap(test_one_problem, problems_to_test)
 
 include("test-scalable.jl")
-include("test-meta-fields.jl")
-include("test-export-bibtex.jl")
+if test_all
+  include("test-meta-fields.jl")
+  include("test-export-bibtex.jl")
+end
 
 rmprocs()

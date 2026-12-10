@@ -22,7 +22,10 @@
   end
 end
 
-names_pb_vars = meta[meta.variable_nvar .== true, [:nvar, :name]]
+names_pb_vars = meta[
+  (meta.variable_nvar .== true) .& in.(Symbol.(meta.name), Ref(problems_to_test)),
+  [:nvar, :name],
+]
 items = map(eachrow(names_pb_vars)) do row
   prob_name = row[:name]
   prob_sym = Symbol(prob_name)
