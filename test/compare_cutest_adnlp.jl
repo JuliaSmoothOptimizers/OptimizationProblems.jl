@@ -23,13 +23,19 @@ end
 passed(status::Status) = all(values(status.ok))
 failures(status::Status) = [c for c in checks if !get(status.ok, c, true)]
 
-# Treat NaN entries as equal so that evaluations outside the domain do not count as mismatches.
-same(a::Number, b::Number) = (isnan(a) && isnan(b)) || isapprox(a, b, rtol = 1e-8, atol = 1e-10)
+# Nonfinite values must match exactly: ±Inf with the same sign, and NaN with NaN so that
+# evaluations outside the domain do not count as mismatches.
+# Finite values are compared with a tolerance.
+function same(a::Number, b::Number)
+  isfinite(a) && isfinite(b) && return isapprox(a, b, rtol = 1e-8, atol = 1e-10)
+  return (isnan(a) && isnan(b)) || a == b
+end
 function same(a::AbstractVector, b::AbstractVector)
   length(a) == length(b) || return false
-  nans = isnan.(a) .| isnan.(b)
-  isnan.(a) == isnan.(b) || return false
-  return isapprox(a[.!nans], b[.!nans], rtol = 1e-8, atol = 1e-10)
+  finite = isfinite.(a)
+  finite == isfinite.(b) || return false
+  all(same.(a[.!finite], b[.!finite])) || return false
+  return isapprox(a[finite], b[finite], rtol = 1e-8, atol = 1e-10)
 end
 # Bounds may be ±Inf in one model and ±1e20 in CUTEst.
 clamp_inf(v) = clamp.(v, -1e20, 1e20)
