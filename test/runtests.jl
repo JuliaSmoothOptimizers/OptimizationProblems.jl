@@ -7,7 +7,8 @@ addprocs(np - 1)
 
 # The names of the problems to test may be passed as arguments, e.g.,
 #   Pkg.test("OptimizationProblems", test_args = ["arglina", "hs6"])
-# In that case, only the tests of those problems run.
+# In that case, only the tests of those problems run, together with cheap checks that all
+# problems are defined and exported consistently with their Meta files.
 # With no arguments, all problems and all global consistency checks are tested.
 const test_all = isempty(ARGS)
 
@@ -23,10 +24,8 @@ end
 @everywhere const list_problems =
   setdiff(union(defined_names(ADNLPProblems), defined_names(PureJuMP)), [:PureJuMP, :ADNLPProblems])
 
-if test_all
-  @testset "Test that all problems have a meta" begin
-    @test sort(list_problems) == sort(Symbol.(OptimizationProblems.meta[!, :name]))
-  end
+@testset "Test that all problems have a meta" begin
+  @test sort(list_problems) == sort(Symbol.(OptimizationProblems.meta[!, :name]))
 end
 
 selected_problems = let
@@ -50,7 +49,7 @@ end
 )
 @everywhere const list_problems_PureJuMP = setdiff(list_problems, list_problems_not_PureJuMP)
 
-test_all && include("test-defined-problems.jl")
+include("test-defined-problems.jl")
 include("test-utils.jl")
 
 @everywhere function make_nlp(prob::Symbol; kwargs...)
@@ -126,9 +125,7 @@ end
 pmap(test_one_problem, problems_to_test)
 
 include("test-scalable.jl")
-if test_all
-  include("test-meta-fields.jl")
-  include("test-export-bibtex.jl")
-end
+include("test-meta-fields.jl")
+test_all && include("test-export-bibtex.jl")
 
 rmprocs()
