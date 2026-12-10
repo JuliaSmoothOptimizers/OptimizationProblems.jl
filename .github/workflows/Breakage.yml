@@ -1,9 +1,23 @@
 name: Breakage
 
+# Breakage tests only run when the run-breakage label is added to a pull request.
+# Any other event fails the workflow so that the pull request cannot be merged inadvertently,
+# e.g., before the label is added or after the pull request is updated.
+# To run the breakage tests again, e.g., once CI passes on an update, remove the label and add it again.
 on:
   pull_request:
-    types: [opened, synchronize, reopened]
+    types: [opened, synchronize, reopened, labeled]
 
 jobs:
+  label:
+    name: Require run-breakage label
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check that run-breakage was just added
+        if: ${{ github.event.action != 'labeled' || github.event.label.name != 'run-breakage' }}
+        run: |
+          echo "::error::Add the run-breakage label, or remove it and add it again, to run the breakage tests."
+          exit 1
   breakage:
+    needs: label
     uses: JuliaSmoothOptimizers/.github/.github/workflows/Breakage.yml@main
