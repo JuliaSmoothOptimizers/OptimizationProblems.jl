@@ -15,21 +15,24 @@ jobs:
     if: github.event.action != 'labeled' || github.event.label.name == 'compare-cutest-all'
     runs-on: ubuntu-latest
     steps:
+      # On pull requests, HEAD is the merge of the PR into the current base branch;
+      # its first parent is needed to list the files modified by the PR.
       - uses: actions/checkout@v7
         with:
-          fetch-depth: 0
+          fetch-depth: 2
       - name: List problems to compare
         id: problems
         env:
           ACTION: ${{ github.event.action }}
-          BASE_SHA: ${{ github.event.pull_request.base.sha }}
         run: |
           if [ "$ACTION" = "labeled" ]; then
             echo "Comparing all problems"
             exit 0
           fi
           # Added, copied, modified or renamed files only; ADNLPProblems.jl is the module loader.
-          files=$(git diff --name-only --diff-filter=ACMR "$BASE_SHA"...HEAD -- 'src/ADNLPProblems/*.jl' |
+          # Diff against the first parent of the merge commit rather than the base SHA of the event,
+          # which may be older than the base branch the PR was merged into.
+          files=$(git diff --name-only --diff-filter=ACMR HEAD^1 HEAD -- 'src/ADNLPProblems/*.jl' |
                   grep -v '/ADNLPProblems\.jl$' || true)
           # A file may define several problems, e.g., triangle.jl or dixmaane.jl.
           names=$(for f in $files; do grep -h '^export' "$f" | sed 's/^export//' | tr ',' ' '; done | xargs -n1 | sort -u | xargs)
