@@ -5,6 +5,11 @@ on:
       - main
   pull_request:
     types: [opened, synchronize, reopened]
+# Updating a pull request, e.g., with new commits or a rebase, cancels its runs in progress.
+# Runs on main are not cancelled.
+concurrency:
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 jobs:
   # A pull request that only modifies problem files only tests those problems,
   # and one that only modifies documentation runs no tests.
