@@ -21,10 +21,10 @@ df[(df.ncon .== 0) .& (df.nvar .≤ 50), :]
 src/
   OptimizationProblems.jl      # Main module — builds meta DataFrame
   ADNLPProblems/
-    ADNLPProblems.jl           # Module loader (lazy, requires ADNLPModels)
+    ADNLPProblems.jl           # Declares the problem functions; methods defined by the ADNLPModels extension
     <name>.jl                  # One file per problem
   PureJuMP/
-    PureJuMP.jl                # Module loader (always loaded)
+    PureJuMP.jl                # Declares the problem functions; methods defined by the JuMP extension
     <name>.jl                  # One file per problem
   Meta/
     <name>.jl                  # One metadata file per problem
@@ -32,6 +32,7 @@ test/                          # Julia unit test suite
 docs/                          # Documenter.jl docs (make.jl, src/)
   src/contributing.md          # Authoritative contributor guidelines
 benchmark/                     # BenchmarkTools suite (own Project.toml)
+ext/                           # Package extensions that load the problems of ADNLPProblems and PureJuMP
 data/                          # .jld2 data files for mesh-heavy problems
 ```
 
@@ -43,7 +44,7 @@ New problems should provide exactly three files sharing the same base name. (Som
 
 ### `src/ADNLPProblems/<name>.jl`
 
-AD-based model. Lazy-loaded (only available when `ADNLPModels` is imported).
+AD-based model. Defined in the package extension `ext/OptimizationProblemsADNLPModelsExt.jl`, i.e., only available once `ADNLPModels` is loaded.
 
 ```julia
 export <name>
@@ -58,7 +59,7 @@ end
 
 ### `src/PureJuMP/<name>.jl`
 
-JuMP algebraic model. Always loaded. Short docstring above the function.
+JuMP algebraic model. Defined in the package extension `ext/OptimizationProblemsJuMPExt.jl`, i.e., only available once `JuMP` is loaded. Short docstring above the function.
 
 ```julia
 export <name>

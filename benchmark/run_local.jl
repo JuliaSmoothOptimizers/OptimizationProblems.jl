@@ -1,7 +1,7 @@
 using Pkg
 Pkg.activate("benchmark")
 Pkg.instantiate()
-using Logging, JLD2, Dates
+using Logging, Dates
 
 path = dirname(@__FILE__)
 skip_tune = true

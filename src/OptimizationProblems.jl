@@ -24,6 +24,27 @@ const default_nvar = ADNLPProblems.default_nvar
 
 export PureJuMP, ADNLPProblems
 
+# The problems of ADNLPProblems and PureJuMP are defined in package extensions.
+# Calling a problem before the extension is loaded throws a MethodError, completed by this hint.
+# A fallback method is not an option because the extensions would overwrite it.
+const problem_extensions = Dict(
+  ADNLPProblems => (:OptimizationProblemsADNLPModelsExt, "ADNLPModels"),
+  PureJuMP => (:OptimizationProblemsJuMPExt, "JuMP"),
+)
+
+function __init__()
+  Base.Experimental.register_error_hint(MethodError) do io, exc, argtypes, kwargs
+    # With keyword arguments, the function is the second argument of Core.kwcall.
+    f = exc.f === Core.kwcall ? exc.args[2] : exc.f
+    f isa Function || return
+    mod = parentmodule(f)
+    haskey(problem_extensions, mod) || return
+    ext, pkg = problem_extensions[mod]
+    isnothing(Base.get_extension(@__MODULE__, ext)) || return
+    print(io, "\nimport $pkg to access problem implementations in $mod")
+  end
+end
+
 path = dirname(@__FILE__)
 files = filter(x -> x[(end - 2):end] == ".jl", readdir(joinpath(path, "Meta")))
 for file in files

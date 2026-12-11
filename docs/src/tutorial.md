@@ -5,6 +5,10 @@ This package is subdivided in two submodules: `PureJuMP` for the JuMP problems, 
 
 ## Problems in JuMP syntax: PureJuMP
 
+The JuMP problems are an optional feature, so `JuMP` has to be added and loaded first.
+``` @example ex1
+using JuMP
+```
 You can obtain the list of problems currently defined with `OptimizationProblems.meta[!, :name]`.
 ``` @example ex1
 using OptimizationProblems, OptimizationProblems.PureJuMP
