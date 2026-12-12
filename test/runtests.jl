@@ -12,7 +12,11 @@ addprocs(np - 1)
 # With no arguments, all problems and all global consistency checks are tested.
 const test_all = isempty(ARGS)
 
-test_all && @test names(ADNLPProblems) == [:ADNLPProblems]
+# The problems of ADNLPProblems are only defined once ADNLPModels is loaded.
+test_all && @test all(
+  isempty(methods(getfield(ADNLPProblems, name))) for
+  name in setdiff(names(ADNLPProblems), [:ADNLPProblems])
+)
 
 @everywhere import ADNLPModels
 

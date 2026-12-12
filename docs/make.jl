@@ -1,5 +1,6 @@
 ENV["GKSwstype"] = "100"
-using Documenter, OptimizationProblems
+# JuMP activates the extension that defines and documents the problems of PureJuMP.
+using Documenter, JuMP, OptimizationProblems
 
 makedocs(
   modules = [OptimizationProblems],

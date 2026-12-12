@@ -13,5 +13,9 @@ Pages = ["reference.md"]
 ```
 ​
 ```@autodocs
-Modules = [OptimizationProblems, OptimizationProblems.PureJuMP]
+Modules = [
+  OptimizationProblems,
+  OptimizationProblems.PureJuMP,
+  Base.get_extension(OptimizationProblems, :OptimizationProblemsJuMPExt),
+]
 ```
