@@ -19,5 +19,8 @@ function BOX2(
       )^2 for j = 1:m
     )
 
-  return ADNLPModels.ADNLPModel(f, x0, [1], [3], T[1], T[1], T[1], name = "BOX2"; kwargs...)
+  lvar = T[-Inf, -Inf, 1]
+  uvar = T[Inf, Inf, 1]
+
+  return ADNLPModels.ADNLPModel(f, x0, lvar, uvar, name = "BOX2"; kwargs...)
 end

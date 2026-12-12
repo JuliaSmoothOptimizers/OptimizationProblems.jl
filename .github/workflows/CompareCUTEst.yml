@@ -1,0 +1,75 @@
+name: Compare with CUTEst
+# Compares ADNLPProblems with their CUTEst counterparts:
+# - on pull requests, only the problems defined in modified files of src/ADNLPProblems;
+# - on all problems when the label compare-cutest-all is added to a pull request.
+# Only pull requests that modify src/ADNLPProblems trigger this workflow, including for the label.
+on:
+  pull_request:
+    types: [opened, synchronize, reopened, labeled]
+    paths:
+      - 'src/ADNLPProblems/**.jl'
+jobs:
+  compare:
+    name: Compare ADNLPProblems with CUTEst
+    # Adding any other label does not trigger a comparison.
+    if: github.event.action != 'labeled' || github.event.label.name == 'compare-cutest-all'
+    runs-on: ubuntu-latest
+    steps:
+      # On pull requests, HEAD is the merge of the PR into the current base branch;
+      # its first parent is needed to list the files modified by the PR.
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2
+      - name: List problems to compare
+        id: problems
+        env:
+          ACTION: ${{ github.event.action }}
+        run: |
+          if [ "$ACTION" = "labeled" ]; then
+            echo "Comparing all problems"
+            exit 0
+          fi
+          # Added, copied, modified or renamed files only; ADNLPProblems.jl is the module loader.
+          # Diff against the first parent of the merge commit rather than the base SHA of the event,
+          # which may be older than the base branch the PR was merged into.
+          files=$(git diff --name-only --diff-filter=ACMR HEAD^1 HEAD -- 'src/ADNLPProblems/*.jl' |
+                  grep -v '/ADNLPProblems\.jl$' || true)
+          # A file may define several problems, e.g., triangle.jl or dixmaane.jl.
+          names=$(for f in $files; do grep -h '^export' "$f" | sed 's/^export//' | tr ',' ' '; done | xargs -n1 | sort -u | xargs)
+          # An empty list of names would compare all problems, so skip the comparison instead.
+          # This happens if only ADNLPProblems.jl changed or files were only deleted.
+          if [ -z "$names" ]; then
+            echo "No modified ADNLPProblems"
+            echo "skip=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "Problems to compare: $names"
+            echo "names=$names" >> "$GITHUB_OUTPUT"
+          fi
+      - uses: julia-actions/setup-julia@v3
+        if: steps.problems.outputs.skip != 'true'
+        with:
+          version: '1'
+      - uses: actions/cache@v6
+        if: steps.problems.outputs.skip != 'true'
+        env:
+          cache-name: cache-artifacts
+        with:
+          path: ~/.julia/artifacts
+          key: ${{ runner.os }}-cutest-${{ env.cache-name }}-${{ hashFiles('**/Project.toml') }}
+          restore-keys: |
+            ${{ runner.os }}-cutest-${{ env.cache-name }}-
+            ${{ runner.os }}-cutest-
+      - name: Install gfortran
+        if: steps.problems.outputs.skip != 'true'
+        run: sudo apt-get update && sudo apt-get install -y gfortran
+      - name: Set up comparison environment
+        if: steps.problems.outputs.skip != 'true'
+        run: |
+          julia --project=cutest_env -e '
+            using Pkg
+            Pkg.develop(path = ".")
+            Pkg.add(["CUTEst", "ADNLPModels", "NLPModels"])'
+      # With no arguments, compare_cutest_adnlp.jl compares all problems.
+      - name: Compare with CUTEst
+        if: steps.problems.outputs.skip != 'true'
+        run: julia --project=cutest_env test/compare_cutest_adnlp.jl ${{ steps.problems.outputs.names }}
