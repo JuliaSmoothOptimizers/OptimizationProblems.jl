@@ -12,7 +12,8 @@ misra1a_meta = Dict(
   :objtype => :least_squares,
   :contype => :unconstrained,
   :best_known_lower_bound => -Inf,
-  :best_known_upper_bound => 500.0,
+  # The objective is half the residual sum of squares; NIST's certified value is 1.2455138894e-01.
+  :best_known_upper_bound => 1.2455138894e-01 / 2,
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
@@ -75,6 +76,8 @@ SIF input: Nick Gould and Tyrone Rees, Oct 2015
 }
 """,
   :lib => "CUTEst:MISRA1A, NIST:misra1a",
+  # NIST certified parameter values
+  :solution => [2.3894212918e+02, 5.5015643181e-04],
 )
 get_misra1a_nvar(; n::Int = default_nvar, kwargs...) = 2
 get_misra1a_ncon(; n::Int = default_nvar, kwargs...) = 0

@@ -30,8 +30,9 @@ jobs:
         id: problems
         if: github.event_name == 'pull_request'
         run: |
-          # A problem file is a .jl file in a problem directory, other than a module loader.
-          problem_re='^src/(ADNLPProblems|PureJuMP|Meta)/[^/]+\.jl$'
+          # A problem file is a .jl file in a problem directory, other than a module loader,
+          # or the file of reference values of a problem.
+          problem_re='^(src/(ADNLPProblems|PureJuMP|Meta)|test/reference-values)/[^/]+\.jl$'
           loader_re='^src/(ADNLPProblems/ADNLPProblems|PureJuMP/PureJuMP)\.jl$'
           # Documentation does not affect the tests.
           docs_re='^docs/|\.md$'
@@ -53,7 +54,7 @@ jobs:
           names=$(for f in $files; do
                     basename "$f" .jl
                     case "$f" in
-                      src/Meta/*) ;;
+                      src/Meta/* | test/reference-values/*) ;;
                       *) grep -h '^export' "$f" | sed 's/^export//' | tr ',' ' ' ;;
                     esac
                   done | xargs -n1 | sort -u | xargs)

@@ -131,6 +131,7 @@ end
 
 pmap(test_one_problem, problems_to_test)
 
+include("test-reference-values.jl")
 include("test-scalable.jl")
 include("test-meta-fields.jl")
 test_all && include("test-export-bibtex.jl")
