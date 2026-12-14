@@ -12,7 +12,7 @@ aircrfta_meta = Dict(
   :objtype => :constant,
   :contype => :general,
   :best_known_lower_bound => -Inf,
-  :best_known_upper_bound => 0,
+  :best_known_upper_bound => 0.0,
   :is_feasible => true,
   :defined_everywhere => missing,
   :origin => :unknown,
@@ -21,6 +21,8 @@ aircrfta_meta = Dict(
   :notes => raw"""
 The aircraft stability problem by Rheinboldt, as a function
 of the elevator, aileron and rudder deflection controls.
+
+See aircrfta2 for the corrected version (CUTEst's AIRCRFTA2).
 
 classification NOR2-RN-8-5
 """,
