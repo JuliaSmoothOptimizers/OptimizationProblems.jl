@@ -22,6 +22,7 @@
 #     one is required
 #
 # All fields except the tolerances are optional. Every implementation of the problem is checked.
+# Only the problems in `problems_to_test` are checked, but every file must name a problem.
 
 const reference_values_dir = joinpath(@__DIR__, "reference-values")
 
@@ -97,7 +98,7 @@ end
 
 @testset "Published solutions" begin
   for row in eachrow(OptimizationProblems.meta)
-    ismissing(row.solution) && continue
+    (ismissing(row.solution) || Symbol(row.name) ∉ problems_to_test) && continue
     @testset "$(row.name)" begin
       test_published_solution(row)
     end
@@ -110,6 +111,7 @@ end
     ext == ".jl" || error("$(joinpath(reference_values_dir, file)) is not a Julia file")
     prob = Symbol(name)
     prob in list_problems || error("$file does not name a problem")
+    prob in problems_to_test || continue
     @testset "$prob" begin
       for ref in include(joinpath(reference_values_dir, file))
         test_reference_values(prob, ref)
