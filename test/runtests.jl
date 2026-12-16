@@ -58,6 +58,7 @@ end
 
 include("test-defined-problems.jl")
 include("test-utils.jl")
+:hs87 in problems_to_test && include("test-hs87.jl")
 
 @everywhere function make_nlp(prob::Symbol; kwargs...)
   if isdefined(ADNLPProblems, prob)

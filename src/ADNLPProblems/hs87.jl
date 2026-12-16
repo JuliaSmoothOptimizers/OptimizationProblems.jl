@@ -1,39 +1,17 @@
 export hs87
 
 function hs87(; n::Int = default_nvar, type::Type{T} = Float64, kwargs...) where {T}
+  # ifelse lets sparsity tracers evaluate both branches.
   function f1(x)
-    #=
-    return if 0 <= x <= 300
-      30 * x
-    elseif 300 <= x <= 400
-      31 * x
-    else
-      eltype(x)(Inf)
-    end
-    =#
-    return (0 <= x) * (x <= 300) * 30 * x +
-           (300 <= x) * (x <= 400) * 31 * x +
-           (x < 0) * convert(eltype(x), Inf) +
-           (x > 400) * convert(eltype(x), Inf)
+    cost = ifelse(x < 300, 30 * x, 31 * x)
+    outside = oftype(x, Inf)
+    return ifelse(0 <= x, ifelse(x <= 400, cost, outside), outside)
   end
 
   function f2(x)
-    #=
-    return if 0 <= x <= 100
-      28 * x
-    elseif 100 <= x <= 200
-      29 * x
-    elseif 200 <= x <= 1000
-      30 * x
-    else
-      eltype(x)(Inf)
-    end
-    =#
-    return (0 <= x) * (x <= 100) * 28 * x +
-           (100 <= x) * (x <= 200) * 29 * x +
-           (200 <= x) * (x <= 1000) * 30 * x +
-           (x < 0) * convert(eltype(x), Inf) +
-           (x > 1000) * convert(eltype(x), Inf)
+    cost = ifelse(x < 100, 28 * x, ifelse(x < 200, 29 * x, 30 * x))
+    outside = oftype(x, Inf)
+    return ifelse(0 <= x, ifelse(x <= 1000, cost, outside), outside)
   end
   function f(x)
     return f1(x[1]) + f2(x[2])
@@ -51,11 +29,12 @@ function hs87(; n::Int = default_nvar, type::Type{T} = Float64, kwargs...) where
 
   function c!(cx, x)
     cx[1] =
-      300 - x[1] - (1000 // 131078) * x[3] * x[4] * cos(b - x[6]) + ci * (1000 // 131078) * d * x[3]
+      300 - x[1] - (1000 // 131078) * x[3] * x[4] * cos(b - x[6]) +
+      ci * (1000 // 131078) * d * x[3]^2
     cx[2] =
       -x[2] - (1000 // 131078) * x[3] * x[4] * cos(b + x[6]) + ci * (1000 // 131078) * d * x[4]^2
     cx[3] =
-      -x[5] - (1000 // 131078) * x[3] * x[4] * cos(b + x[6]) + ci * (1000 // 131078) * e * x[4]^2
+      -x[5] - (1000 // 131078) * x[3] * x[4] * sin(b + x[6]) + ci * (1000 // 131078) * e * x[4]^2
     cx[4] =
       200 - (1000 // 131078) * x[3] * x[4] * sin(b - x[6]) + ci * (1000 // 131078) * e * x[3]^2
     return cx
