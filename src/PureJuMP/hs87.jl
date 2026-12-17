@@ -14,30 +14,30 @@ function hs87(args...; kwargs...)
   d = cos(147588 // 100000)
   e = sin(147588 // 100000)
 
-  @constraint(nlp, 300 - x[1] - 1 / a * x[3] * x[4] * cos(b - x[6]) + ci / a * d * x[3] == 0)
+  @constraint(nlp, 300 - x[1] - 1 / a * x[3] * x[4] * cos(b - x[6]) + ci / a * d * x[3]^2 == 0)
   @constraint(nlp, -x[2] - 1 / a * x[3] * x[4] * cos(b + x[6]) + ci / a * d * x[4]^2 == 0)
-  @constraint(nlp, -x[5] - 1 / a * x[3] * x[4] * cos(b + x[6]) + ci / a * e * x[4]^2 == 0)
+  @constraint(nlp, -x[5] - 1 / a * x[3] * x[4] * sin(b + x[6]) + ci / a * e * x[4]^2 == 0)
   @constraint(nlp, 200 - 1 / a * x[3] * x[4] * sin(b - x[6]) + ci / a * e * x[3]^2 == 0)
 
   function f1(t)
-    return if 0 <= t <= 300
+    return if 0 <= t < 300
       30 * t
     elseif 300 <= t <= 400
       31 * t
     else
-      eltype(x)(Inf)
+      oftype(t, Inf)
     end
   end
 
   function f2(t)
-    return if 0 <= t <= 100
+    return if 0 <= t < 100
       28 * t
-    elseif 100 <= t <= 200
+    elseif 100 <= t < 200
       29 * t
     elseif 200 <= t <= 1000
       30 * t
     else
-      eltype(t)(Inf)
+      oftype(t, Inf)
     end
   end
   @operator(nlp, op_f1, 1, f1)
